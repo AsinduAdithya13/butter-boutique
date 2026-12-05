@@ -11,268 +11,798 @@
 
   // Category display names
   const CATEGORY_LABELS = {
-    'festive-drinks': 'Sip the Christmas Magic ✨',
-    'signature-cakes': 'Cake Slices',
+    'signature-cakes': 'Signature Cakes',
     'cheesecakes': 'Cheesecakes',
-    'brownies-bars': 'Cookies, Rolls & Bakes',
-    'coffee-beverages': 'Coffee, Matcha & Drinks',
+    'pastries-bakes': 'Tarts, Brownies & Bakes',
+    'seasonal-food': 'Seasonal Treats ✨',
+    'festive-drinks': 'Christmas Drinks 🎄',
+    'coffee-beverages': 'Coffee & Matcha',
   };
 
   // Highlighted Authentic Butter Boutique Items (Exact Published LKR Prices — No Invented Combos)
   const OFFERS = {
     'highlight-tres-leches': {
       id: 'bb-tres-leches',
-      name: 'Tres Leches (Slice)',
-      variant: 'Slice',
+      name: 'Tres Leches',
+      variant: 'Cake Slice',
       price: 1750,
-      image: 'https://images.unsplash.com/photo-1776267067895-3047149a69cf?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/menu/tres-leches.jpg',
     },
     'highlight-pistachio-can': {
-      id: 'bb-pistachio-white-choco',
-      name: 'Pistachio Mousse Cake Can',
-      variant: 'Cake Can',
+      id: 'bb-cake-cans',
+      name: 'Signature Cake Cans',
+      variant: 'Pistachio Mousse',
       price: 2200,
-      image: 'https://images.unsplash.com/photo-1716579862099-acd0967de37b?auto=format&fit=crop&w=600&q=80',
+      image: 'assets/images/menu/signature-cake-cans.jpg',
     },
   };
 
-  // 100% Authentic Butter Boutique (70 Rosmead Pl, Colombo 00700) Menu — Exact Published LKR Prices
+  // 100% Authentic Butter Boutique Complete Menu — Official Cake Collection, Seasonal Food Collection,
+  // Sip the Christmas Magic & Rosmead Beverage Bar (Exact Published LKR Prices & Real Studio Photos)
   const MENU_ITEMS = [
-    // --- CAKE SLICES (6 Verified Items) ---
+    // =========================================================================
+    // 1. SIGNATURE CAKES (24 Official Items from The Cake Collection)
+    // =========================================================================
     {
       id: 'bb-tres-leches',
       category: 'signature-cakes',
       name: 'Tres Leches',
-      description: 'Butter Boutique’s iconic airy sponge cake soaked in three milks and topped with light whipped cream.',
-      image: 'https://images.unsplash.com/photo-1776267067895-3047149a69cf?auto=format&fit=crop&w=900&q=85',
+      description: 'Butter Boutique’s iconic airy sponge cake soaked in three rich milks and finished with clouds of light whipped cream.',
+      image: 'assets/images/menu/tres-leches.jpg',
       tags: [
         { label: '#1 Signature', style: 'rose' },
-        { label: 'Rosmead Menu', style: 'primary' },
+        { label: 'Slice & Full', style: 'primary' },
       ],
       variants: [
-        { label: 'Slice', price: 1750 },
+        { label: 'Cake Slice', price: 1750 },
+        { label: 'Full Cake', price: 20000 },
+      ],
+    },
+    {
+      id: 'bb-coffee-tres-leches',
+      category: 'signature-cakes',
+      name: 'Coffee Tres Leches',
+      description: 'Our beloved three-milk sponge infused with aromatic brewed espresso and topped with delicate cocoa-dusted cream.',
+      image: 'assets/images/menu/coffee-tres-leches.jpg',
+      tags: [
+        { label: 'Espresso Infused', style: 'rose' },
+        { label: 'Slice & Full', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1850 },
+        { label: 'Full Cake', price: 22000 },
       ],
     },
     {
       id: 'bb-double-choco-fudge',
       category: 'signature-cakes',
       name: 'Double Chocolate Fudge Cake',
-      description: 'Rich double-layer cocoa sponge coated in smooth, decadent chocolate fudge frosting.',
-      image: 'assets/images/cake-chocolate.jpg',
+      description: 'Rich double-layer cocoa sponge coated in smooth, decadent dark chocolate fudge frosting.',
+      image: 'assets/images/menu/double-chocolate-fudge-cake.jpg',
       tags: [
         { label: 'Bestseller', style: 'rose' },
         { label: 'Double Fudge', style: 'primary' },
       ],
       variants: [
-        { label: 'Slice', price: 1550 },
+        { label: 'Cake Slice', price: 1550 },
+        { label: 'Full Cake', price: 15000 },
+      ],
+    },
+    {
+      id: 'bb-nutella-choco-cake',
+      category: 'signature-cakes',
+      name: 'Nutella Chocolate Cake',
+      description: 'Plush chocolate layers filled with velvety hazelnut Nutella cream and crowned with a glossy ganache drip.',
+      image: 'assets/images/menu/nutella-chocolate-cake.jpg',
+      tags: [
+        { label: 'Real Nutella', style: 'rose' },
+        { label: 'Crowd Favorite', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1700 },
+        { label: 'Full Cake', price: 20000 },
+      ],
+    },
+    {
+      id: 'bb-divine-choco-cake',
+      category: 'signature-cakes',
+      name: 'Divine Chocolate Cake',
+      description: 'Classic rich chocolate celebration cake cloaked in silky dark chocolate ganache (Whole Cake order).',
+      image: 'assets/images/menu/divine-chocolate-cake.jpg',
+      tags: [
+        { label: 'Whole Cake', style: 'primary' },
+        { label: 'Rich Cocoa', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Full Cake', price: 10500 },
       ],
     },
     {
       id: 'bb-choco-mousse-raspberry',
       category: 'signature-cakes',
-      name: 'Chocolate Mousse & Raspberry',
-      description: 'Velvety dark chocolate cake layered with airy chocolate mousse and vibrant raspberry compote.',
-      image: 'assets/images/hero-cake.jpg',
+      name: 'Chocolate Mousse & Raspberry Cake',
+      description: 'Velvety dark chocolate cake layered with airy chocolate mousse and vibrant tart raspberry compote.',
+      image: 'assets/images/menu/chocolate-mousse-raspberry-cake.jpg',
       tags: [
-        { label: 'House Favorite', style: 'primary' },
+        { label: 'House Favorite', style: 'rose' },
         { label: 'Fresh Berry', style: 'subtle' },
       ],
       variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 22000 },
+      ],
+    },
+    {
+      id: 'bb-dark-choco-salted',
+      category: 'signature-cakes',
+      name: 'Dark Chocolate Salted Cake',
+      description: 'Deep dark chocolate sponge layered with house-made salted caramel ganache and finished with caramel ribbons.',
+      image: 'assets/images/menu/dark-chocolate-salted-cake.jpg',
+      tags: [
+        { label: 'Salted Caramel', style: 'primary' },
+        { label: 'Dark Cocoa', style: 'subtle' },
+      ],
+      variants: [
         { label: 'Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
       ],
     },
     {
-      id: 'bb-raspberry-meringue',
+      id: 'bb-black-forest',
       category: 'signature-cakes',
-      name: 'Raspberry Meringue Cake',
-      description: 'Delicate sponge layered with sweet berry cream, crisp meringue, and tart raspberry notes.',
-      image: 'assets/images/cake-redvelvet.jpg',
+      name: 'Black Forest Cake',
+      description: 'Moist chocolate sponge layered with freshly whipped cream, juicy dark cherries, chocolate shavings, and maraschino cherries.',
+      image: 'assets/images/menu/black-forest-cake.jpg',
       tags: [
-        { label: 'Rosmead Menu', style: 'rose' },
-        { label: 'Berry Meringue', style: 'subtle' },
+        { label: 'Classic', style: 'primary' },
+        { label: 'Dark Cherries', style: 'subtle' },
       ],
       variants: [
-        { label: 'Slice', price: 1400 },
-      ],
-    },
-    {
-      id: 'bb-dark-choco-nutella',
-      category: 'signature-cakes',
-      name: 'Dark Choco Salted Caramel & Nutella Cake',
-      description: 'Choose between Butter Boutique’s Dark Chocolate Salted Caramel, Black Forest, or signature Nutella Cake slice.',
-      image: 'https://images.unsplash.com/photo-1587848882769-7b46e062b0e4?auto=format&fit=crop&w=900&q=85',
-      tags: [
-        { label: 'Crowd Favorite', style: 'primary' },
-        { label: 'Rich Cocoa', style: 'subtle' },
-      ],
-      variants: [
-        { label: 'Salted Caramel', price: 1600 },
-        { label: 'Black Forest', price: 1650 },
-        { label: 'Nutella Slice', price: 1700 },
+        { label: 'Slice', price: 1650 },
+        { label: 'Full Cake', price: 19000 },
       ],
     },
     {
       id: 'bb-pistachio-white-choco',
       category: 'signature-cakes',
-      name: 'Pistachio White Chocolate & Mousse Can',
-      description: 'Roasted pistachio cake paired with smooth white chocolate cream—available as a slice or our famous Pistachio Mousse Cake Can.',
-      image: 'https://images.unsplash.com/photo-1716579862099-acd0967de37b?auto=format&fit=crop&w=900&q=85',
+      name: 'Pistachio White Chocolate Cake',
+      description: 'Tender vanilla-pistachio sponge layered with crushed roasted pistachios and smooth white chocolate cream.',
+      image: 'assets/images/menu/pistachio-white-chocolate-cake.jpg',
       tags: [
-        { label: 'Viral Cake Can', style: 'rose' },
-        { label: 'Pistachio', style: 'subtle' },
+        { label: 'Signature', style: 'rose' },
+        { label: 'Roasted Pistachio', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1650 },
+        { label: 'Full Cake', price: 19500 },
+      ],
+    },
+    {
+      id: 'bb-biscoff-vanilla',
+      category: 'signature-cakes',
+      name: 'Biscoff Vanilla Cake',
+      description: 'Fluffy vanilla sponge layered with spiced Lotus Biscoff cookie buttercream and finished with crisp Biscoff biscuits.',
+      image: 'assets/images/menu/biscoff-vanilla-cake.jpg',
+      tags: [
+        { label: 'Lotus Biscoff', style: 'rose' },
+        { label: 'Bestseller', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1650 },
+        { label: 'Full Cake', price: 19000 },
+      ],
+    },
+    {
+      id: 'bb-biscoff-chocolate',
+      category: 'signature-cakes',
+      name: 'Biscoff Chocolate Cake',
+      description: 'Decadent dark chocolate layers paired with creamy caramelized Lotus Biscoff frosting and spiced cookie drizzle.',
+      image: 'assets/images/menu/biscoff-chocolate-cake.jpg',
+      tags: [
+        { label: 'Lotus Biscoff', style: 'rose' },
+        { label: 'Rich Cocoa', style: 'subtle' },
       ],
       variants: [
         { label: 'Slice', price: 1650 },
-        { label: 'Mousse Can', price: 2200 },
+        { label: 'Full Cake', price: 19000 },
+      ],
+    },
+    {
+      id: 'bb-red-velvet',
+      category: 'signature-cakes',
+      name: 'Red Velvet Cake',
+      description: 'Velvety crimson cocoa sponge layered with Butter Boutique’s tangy-sweet signature cream cheese frosting.',
+      image: 'assets/images/menu/red-velvet-cake.jpg',
+      tags: [
+        { label: 'House Classic', style: 'rose' },
+        { label: 'Cream Cheese', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1650 },
+        { label: 'Full Cake', price: 19000 },
+      ],
+    },
+    {
+      id: 'bb-oreo-cake',
+      category: 'signature-cakes',
+      name: 'Oreo Cake',
+      description: 'Rich chocolate cake filled with chunky Oreo cookies-and-cream frosting and finished with a dark chocolate drip.',
+      image: 'assets/images/menu/oreo-cake.jpg',
+      tags: [
+        { label: 'Cookies & Cream', style: 'primary' },
+        { label: 'Crowd Favorite', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1700 },
+        { label: 'Full Cake', price: 20000 },
+      ],
+    },
+    {
+      id: 'bb-blueberry-white-choco',
+      category: 'signature-cakes',
+      name: 'Blueberry White Chocolate Cake',
+      description: 'Buttery vanilla layers swirled with whole-berry blueberry compote and silky white chocolate buttercream.',
+      image: 'assets/images/menu/blueberry-white-chocolate-cake.jpg',
+      tags: [
+        { label: 'White Chocolate', style: 'primary' },
+        { label: 'Whole Berries', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-peanut-butter-caramel',
+      category: 'signature-cakes',
+      name: 'Peanut Butter Caramel Cake',
+      description: 'Moist chocolate cake filled with creamy roasted peanut butter, golden caramel, and crunchy peanut toppings.',
+      image: 'assets/images/menu/peanut-butter-caramel-cake.jpg',
+      tags: [
+        { label: 'Sweet & Nutty', style: 'primary' },
+        { label: 'Caramel', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-choco-chip-cookie-cake',
+      category: 'signature-cakes',
+      name: 'Chocolate Chip Cookie Cake',
+      description: 'Vanilla chocolate-chip sponge layered with cookie dough cream, glossy chocolate drip, and crisp cookies on top.',
+      image: 'assets/images/menu/chocolate-chip-cookie-cake.jpg',
+      tags: [
+        { label: 'Cookie Loaded', style: 'primary' },
+        { label: 'Family Favorite', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-salted-caramel-vanilla',
+      category: 'signature-cakes',
+      name: 'Salted Caramel Vanilla Cake',
+      description: 'Soft golden vanilla layers paired with luscious house-cooked salted caramel and silky vanilla buttercream.',
+      image: 'assets/images/menu/salted-caramel-vanilla-cake.jpg',
+      tags: [
+        { label: 'Salted Caramel', style: 'primary' },
+        { label: 'Pure Vanilla', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-arabian-knight',
+      category: 'signature-cakes',
+      name: 'Arabian Knight',
+      description: 'Exotic fragrant sponge layered with delicate rosewater cream, crunchy pistachios, and edible rose petals.',
+      image: 'assets/images/menu/arabian-knight.jpg',
+      tags: [
+        { label: 'Signature Creation', style: 'rose' },
+        { label: 'Rose & Pistachio', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-tiramisu-cake',
+      category: 'signature-cakes',
+      name: 'Tiramisu Cake',
+      description: 'Espresso-soaked sponge layered with rich mascarpone cream and finished with dark chocolate glaze.',
+      image: 'assets/images/menu/tiramisu-cake.jpg',
+      tags: [
+        { label: 'Coffee Infused', style: 'primary' },
+        { label: 'Mascarpone', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-carrot-cake',
+      category: 'signature-cakes',
+      name: 'Carrot Cake',
+      description: 'Warmly spiced moist carrot sponge finished with velvety cream cheese frosting and hand-piped carrot accents.',
+      image: 'assets/images/menu/carrot-cake.jpg',
+      tags: [
+        { label: 'Spiced Classic', style: 'primary' },
+        { label: 'Cream Cheese', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1650 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-passion-curd',
+      category: 'signature-cakes',
+      name: 'Passion Curd Cake',
+      description: 'Fluffy vanilla sponge layered with tangy Sri Lankan passionfruit curd and light whipped frosting.',
+      image: 'assets/images/menu/passion-curd-cake.jpg',
+      tags: [
+        { label: 'Tropical Curd', style: 'rose' },
+        { label: 'Light & Zesty', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1600 },
+        { label: 'Full Cake', price: 18500 },
+      ],
+    },
+    {
+      id: 'bb-rainbow-cake',
+      category: 'signature-cakes',
+      name: 'Rainbow Cake',
+      description: 'Six vibrant colorful vanilla sponge layers wrapped in creamy white buttercream and festive rainbow sprinkles.',
+      image: 'assets/images/menu/rainbow-cake.jpg',
+      tags: [
+        { label: 'Birthday Favorite', style: 'rose' },
+        { label: '6 Layers', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1400 },
+        { label: 'Full Cake', price: 16000 },
+      ],
+    },
+    {
+      id: 'bb-ribbon-cake',
+      category: 'signature-cakes',
+      name: 'Ribbon Cake',
+      description: 'Nostalgic Sri Lankan tri-color vanilla butter sponge layered with classic pastel buttercream frosting.',
+      image: 'assets/images/menu/ribbon-cake.jpg',
+      tags: [
+        { label: 'Sri Lankan Classic', style: 'rose' },
+        { label: 'Pure Butter', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1150 },
+        { label: 'Full Cake', price: 13500 },
+      ],
+    },
+    {
+      id: 'bb-butter-cake',
+      category: 'signature-cakes',
+      name: 'Butter Cake',
+      description: 'Butter Boutique’s signature golden, melt-in-your-mouth pure-butter tea cake—available in 250g, 500g, or 1kg.',
+      image: 'assets/images/menu/butter-cake.jpg',
+      tags: [
+        { label: '100% Pure Butter', style: 'rose' },
+        { label: 'House Staple', style: 'subtle' },
+      ],
+      variants: [
+        { label: '250g', price: 1150 },
+        { label: '500g', price: 2300 },
+        { label: '1kg', price: 4500 },
       ],
     },
 
-    // --- CHEESECAKES (3 Verified Items) ---
+    // =========================================================================
+    // 2. CHEESECAKES (6 Official Items from The Cake Collection)
+    // =========================================================================
     {
       id: 'bb-burnt-cheesecake',
       category: 'cheesecakes',
       name: 'Burnt Cheesecake',
-      description: 'Butter Boutique’s signature caramelized Burnt Basque Cheesecake with an ultra-creamy custardy center.',
-      image: 'https://images.unsplash.com/photo-1623659194932-2029be969235?auto=format&fit=crop&w=900&q=85',
+      description: 'Butter Boutique’s iconic caramelized Burnt Basque Cheesecake with an ultra-creamy, custardy center.',
+      image: 'assets/images/menu/burnt-cheesecake.jpg',
       tags: [
         { label: 'Bestseller', style: 'rose' },
         { label: 'San Sebastian', style: 'primary' },
       ],
       variants: [
-        { label: 'Slice', price: 2600 },
+        { label: 'Cake Slice', price: 2600 },
+        { label: 'Full Cake', price: 28000 },
+      ],
+    },
+    {
+      id: 'bb-baked-biscoff-cheesecake',
+      category: 'cheesecakes',
+      name: 'Baked Biscoff Cheesecake',
+      description: 'Rich baked Lotus Biscoff cheesecake layered over a spiced biscuit base and crowned with melted Biscoff spread.',
+      image: 'assets/images/menu/baked-biscoff-cheesecake.jpg',
+      tags: [
+        { label: 'Lotus Biscoff', style: 'rose' },
+        { label: 'Baked Rich', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Slice', price: 2750 },
+        { label: 'Full Cake', price: 27000 },
+      ],
+    },
+    {
+      id: 'bb-double-choco-cheesecake',
+      category: 'cheesecakes',
+      name: 'Double Chocolate Cheesecake',
+      description: 'Creamy baked vanilla cheesecake marbled with a rich velvety chocolate cheesecake center on a buttery biscuit crust.',
+      image: 'assets/images/menu/double-chocolate-cheesecake.jpg',
+      tags: [
+        { label: 'Layered Baked', style: 'primary' },
+        { label: 'Double Choco', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 2400 },
+        { label: 'Full Cake', price: 23500 },
       ],
     },
     {
       id: 'bb-blueberry-cheesecake',
       category: 'cheesecakes',
       name: 'Blueberry Cheesecake',
-      description: 'Creamy baked cheesecake on a buttery biscuit crust topped with rich whole-berry blueberry compote.',
-      image: 'https://images.unsplash.com/photo-1578294178279-bb0fac077249?auto=format&fit=crop&w=900&q=85',
+      description: 'Velvety baked cheesecake on a crisp biscuit base crowned with luscious whole-berry blueberry compote.',
+      image: 'assets/images/menu/blueberry-cheesecake.jpg',
       tags: [
         { label: 'Rosmead Classic', style: 'primary' },
         { label: 'Whole Berries', style: 'subtle' },
       ],
       variants: [
-        { label: 'Slice', price: 2400 },
+        { label: 'Cake Slice', price: 2400 },
+        { label: 'Full Cake', price: 23500 },
       ],
     },
     {
-      id: 'bb-japanese-cheesecake',
+      id: 'bb-pistachio-cheesecake',
       category: 'cheesecakes',
-      name: 'Japanese Cheesecake',
-      description: 'Feather-light, soufflé-soft Japanese baked cheesecake with delicate vanilla flavor.',
-      image: 'https://images.unsplash.com/photo-1778448528845-db6bb69c3298?auto=format&fit=crop&w=900&q=85',
+      name: 'Pistachio Cheesecake',
+      description: 'Silky roasted pistachio baked cheesecake topped with crushed green pistachios on a golden biscuit crust.',
+      image: 'assets/images/menu/pistachio-cheesecake.jpg',
       tags: [
-        { label: 'Light & Fluffy', style: 'primary' },
-        { label: 'Soufflé Baked', style: 'subtle' },
+        { label: 'Roasted Pistachio', style: 'rose' },
+        { label: 'Baked Creamy', style: 'subtle' },
       ],
       variants: [
-        { label: 'Slice', price: 1700 },
+        { label: 'Cake Slice', price: 2400 },
+        { label: 'Full Cake', price: 23500 },
+      ],
+    },
+    {
+      id: 'bb-sapporo-cheesecake',
+      category: 'cheesecakes',
+      name: 'Sapporo Cheesecake',
+      description: 'Feather-light, soufflé-soft Japanese-style baked cheesecake with a delicate golden top and cloud-like texture.',
+      image: 'assets/images/menu/sapporo-cheesecake.jpg',
+      tags: [
+        { label: 'Light & Fluffy', style: 'primary' },
+        { label: 'Japanese Style', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Cake Slice', price: 1700 },
+        { label: 'Full Cake', price: 13500 },
       ],
     },
 
-    // --- COOKIES, ROLLS & BAKES (3 Verified Rosmead Items) ---
+    // =========================================================================
+    // 3. TARTS, BROWNIES & BAKES (11 Official Items from The Cake Collection)
+    // =========================================================================
     {
-      id: 'bb-cinnamon-nutella-rolls',
-      category: 'brownies-bars',
-      name: 'Cinnamon Roll & Nutella Roll',
-      description: 'Soft baked brioche spirals swirled with Ceylon cinnamon sugar or creamy Nutella.',
-      image: 'https://images.unsplash.com/photo-1764281469526-e1c378515e6f?auto=format&fit=crop&w=900&q=85',
+      id: 'bb-apple-pie',
+      category: 'pastries-bakes',
+      name: 'Apple Pie',
+      description: 'Flaky golden butter pastry packed with warm Ceylon cinnamon-spiced caramelized apples and dusted with icing sugar.',
+      image: 'assets/images/menu/apple-pie.jpg',
       tags: [
-        { label: 'Baked Fresh', style: 'primary' },
-        { label: 'Rosmead Menu', style: 'subtle' },
+        { label: 'Flaky Crust', style: 'primary' },
+        { label: 'Slice & Full', style: 'subtle' },
       ],
       variants: [
-        { label: 'Cinnamon Roll', price: 1250 },
-        { label: 'Nutella Roll', price: 1250 },
+        { label: 'Slice', price: 2000 },
+        { label: 'Full Cake', price: 16000 },
       ],
     },
     {
-      id: 'bb-butter-cake-ribbon',
-      category: 'brownies-bars',
-      name: 'BB Butter Cake & Ribbon Cake',
-      description: 'Butter Boutique’s signature 250g pure-butter cake loaf or classic Sri Lankan Ribbon Cake slice.',
-      image: 'https://images.unsplash.com/photo-1772369241885-8597e9405ce3?auto=format&fit=crop&w=900&q=85',
+      id: 'bb-cherry-almond-tart',
+      category: 'pastries-bakes',
+      name: 'Cherry Almond Tart',
+      description: 'Buttery almond frangipane tart studded with juicy dark cherries and toasted flaked almonds.',
+      image: 'assets/images/menu/cherry-almond-tart.jpg',
       tags: [
-        { label: 'Pure Butter', style: 'rose' },
-        { label: 'House Staple', style: 'subtle' },
+        { label: 'Almond Frangipane', style: 'rose' },
+        { label: 'Slice & Full', style: 'subtle' },
       ],
       variants: [
-        { label: 'BB Butter Cake (250g)', price: 1150 },
-        { label: 'Ribbon Cake Slice', price: 1150 },
+        { label: 'Slice', price: 1700 },
+        { label: 'Full Cake', price: 20000 },
+      ],
+    },
+    {
+      id: 'bb-triple-choco-brownie',
+      category: 'pastries-bakes',
+      name: 'Triple Chocolate Brownie',
+      description: 'Ultra-fudgy crackle-top brownie baked with three rich chocolates for deep cocoa indulgence in every bite.',
+      image: 'assets/images/menu/triple-chocolate-brownie.jpg',
+      tags: [
+        { label: 'Fudgy Classic', style: 'rose' },
+        { label: 'Triple Cocoa', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per Piece', price: 1250 },
+      ],
+    },
+    {
+      id: 'bb-salted-caramel-nut-bar',
+      category: 'pastries-bakes',
+      name: 'Salted Caramel Mixed Nut Bar',
+      description: 'Crunchy roasted pistachios and cashews layered with gooey salted caramel and dipped in dark chocolate.',
+      image: 'assets/images/menu/salted-caramel-mixed-nut-bar.jpg',
+      tags: [
+        { label: 'Pistachio & Cashew', style: 'primary' },
+        { label: 'Per Bar', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per Bar', price: 1200 },
+      ],
+    },
+    {
+      id: 'bb-rocky-road-bar',
+      category: 'pastries-bakes',
+      name: 'Rocky Road Bar',
+      description: 'Rich chocolate fudge bar packed with soft marshmallows, toasted nuts, and bright glacé cherries.',
+      image: 'assets/images/menu/rocky-road-bar.jpg',
+      tags: [
+        { label: 'No-Bake Fudge', style: 'primary' },
+        { label: 'Marshmallow & Nuts', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per Bar', price: 850 },
+      ],
+    },
+    {
+      id: 'bb-red-velvet-cupcake',
+      category: 'pastries-bakes',
+      name: 'Red Velvet Cupcake',
+      description: 'Moist individual red velvet cupcake swirled high with velvety cream cheese frosting and crimson crumbs.',
+      image: 'assets/images/menu/red-velvet-cupcake.jpg',
+      tags: [
+        { label: 'Baked Daily', style: 'rose' },
+        { label: 'Cream Cheese', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per One', price: 1150 },
+      ],
+    },
+    {
+      id: 'bb-choco-cupcake',
+      category: 'pastries-bakes',
+      name: 'Chocolate Cupcake',
+      description: 'Fluffy rich chocolate cupcake topped with whipped chocolate buttercream swirl and colorful festive sprinkles.',
+      image: 'assets/images/menu/chocolate-cupcake.jpg',
+      tags: [
+        { label: 'Baked Daily', style: 'primary' },
+        { label: 'Rich Cocoa', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per One', price: 850 },
+      ],
+    },
+    {
+      id: 'bb-eclairs',
+      category: 'pastries-bakes',
+      name: 'Eclairs',
+      description: 'Crisp French choux pastry generously piped with silky pastry cream and glazed in Coffee, Chocolate, or Nutella.',
+      image: 'assets/images/menu/eclairs.jpg',
+      tags: [
+        { label: 'French Choux', style: 'rose' },
+        { label: '3 Flavors', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Coffee', price: 600 },
+        { label: 'Chocolate', price: 650 },
+        { label: 'Nutella', price: 700 },
       ],
     },
     {
       id: 'bb-choco-chip-cookies',
-      category: 'brownies-bars',
+      category: 'pastries-bakes',
       name: 'Chocolate Chip Cookies',
-      description: 'Warm, chewy pure-butter cookies loaded with melted chocolate chips (pack of 3 cookies).',
-      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85',
+      description: 'Warm, chewy pure-butter cookies loaded with melted chocolate chips (03 Nos Pack).',
+      image: 'assets/images/menu/chocolate-chip-cookies.jpg',
       tags: [
-        { label: 'Pack of 3', style: 'primary' },
+        { label: '03 Nos Pack', style: 'primary' },
         { label: 'Pure Butter', style: 'subtle' },
       ],
       variants: [
-        { label: '3 Cookies', price: 1150 },
+        { label: '03 Nos Pack', price: 1150 },
+      ],
+    },
+    {
+      id: 'bb-cinnamon-roll',
+      category: 'pastries-bakes',
+      name: 'Cinnamon Roll',
+      description: 'Pillow-soft baked brioche spiral generously swirled with aromatic Ceylon cinnamon sugar.',
+      image: 'assets/images/menu/cinnamon-roll.jpg',
+      tags: [
+        { label: 'Ceylon Cinnamon', style: 'primary' },
+        { label: 'Freshly Baked', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per One', price: 1250 },
+      ],
+    },
+    {
+      id: 'bb-paris-brest',
+      category: 'pastries-bakes',
+      name: 'Paris Brest',
+      description: 'Delicate French choux pastry ring filled with silky vanilla pastry cream, whipped chantilly, and fresh strawberries.',
+      image: 'assets/images/menu/paris-brest.jpg',
+      tags: [
+        { label: 'French Patisserie', style: 'rose' },
+        { label: 'Fresh Strawberries', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Per One', price: 1150 },
       ],
     },
 
-    // --- SPECIALTY COFFEE & BEVERAGES (Exact Uber Eats Rosmead Place LKR Prices) ---
+    // =========================================================================
+    // 4. SEASONAL FOOD COLLECTION (9 Official Offerings)
+    // =========================================================================
     {
-      id: 'bb-iced-matcha',
-      category: 'coffee-beverages',
-      name: 'BB Kyoto Iced Matcha Latte Bar',
-      description: 'Ceremonial-grade Kyoto Japanese green matcha whisked over chilled milk—available Sweetened, Unsweetened, Strawberry, Vanilla, or Banana Matcha.',
-      image: 'https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=900&q=85',
+      id: 'bb-cake-cans',
+      category: 'seasonal-food',
+      name: 'Signature Cake Cans',
+      description: 'Butter Boutique’s viral layered mousse cakes sealed fresh in clear pop-top cans—choose Biscoff, Pistachio, Nutella, or Tiramisu.',
+      image: 'assets/images/menu/signature-cake-cans.jpg',
       tags: [
-        { label: 'Kyoto Ceremonial', style: 'rose' },
-        { label: 'Uber Eats Price', style: 'subtle' },
+        { label: 'Viral Cake Can', style: 'rose' },
+        { label: '4 Flavors', style: 'primary' },
       ],
       variants: [
-        { label: 'Reg (Sweet)', price: 1800 },
-        { label: 'Lrg (Sweet)', price: 2100 },
-        { label: 'Strawberry (Lrg)', price: 2250 },
-        { label: 'Vanilla (Lrg)', price: 2250 },
-        { label: 'Banana (Lrg)', price: 2300 },
-        { label: 'Unsweet (Lrg)', price: 2450 },
+        { label: 'Pistachio Mousse', price: 2200 },
+        { label: 'Biscoff Mousse', price: 2200 },
+        { label: 'Nutella Mousse', price: 2200 },
+        { label: 'Tiramisu Cream', price: 2200 },
       ],
     },
     {
-      id: 'bb-iced-latte-macchiato',
-      category: 'coffee-beverages',
-      name: 'Iced Latte, Vanilla & Salted Caramel',
-      description: 'Freshly pulled double espresso poured over crystal ice and cold milk—choose classic Iced Latte, Iced Vanilla Latte, or Salted Caramel Macchiato.',
-      image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85',
+      id: 'bb-mini-tarts',
+      category: 'seasonal-food',
+      name: 'Mini Tarts & Gift Boxes',
+      description: 'Crisp butter-pastry mini tarts in Salted Caramel & Chocolate, Lemon Meringue, or Raspberry Mousse—individually or in gift boxes.',
+      image: 'assets/images/menu/mini-tarts.jpg',
       tags: [
-        { label: 'Chilled Brew', style: 'primary' },
-        { label: 'Uber Eats Price', style: 'subtle' },
+        { label: 'Seasonal Treat', style: 'rose' },
+        { label: 'Single or Box', style: 'primary' },
       ],
       variants: [
-        { label: 'Iced Latte (Reg)', price: 1300 },
-        { label: 'Iced Latte (Lrg)', price: 1650 },
-        { label: 'Iced Vanilla (Lrg)', price: 1900 },
-        { label: 'Salted Caramel (Lrg)', price: 1900 },
+        { label: 'Salted Caramel & Choco', price: 650 },
+        { label: 'Lemon Meringue', price: 650 },
+        { label: 'Raspberry Mousse', price: 650 },
+        { label: 'Mini Tart Box (3pcs)', price: 1800 },
+        { label: 'Mini Tart Box (6pcs)', price: 3450 },
       ],
     },
     {
-      id: 'bb-flat-white-frostino',
-      category: 'coffee-beverages',
-      name: 'Flat White, Milo Crunch & Frostinos',
-      description: 'Velvety hot Flat White, refreshing Passion Soda Bubbles, signature Milo Crunch, and our rich blended Nutella Frostino.',
-      image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85',
+      id: 'bb-mini-eclair-box',
+      category: 'seasonal-food',
+      name: 'Mini Eclair Box (8pcs)',
+      description: 'Curated seasonal box of 8 gourmet mini eclairs featuring Pistachio, Nutella, Coconut, and Lotus Biscoff glazes.',
+      image: 'assets/images/menu/mini-eclair-box.jpg',
       tags: [
-        { label: 'Hot & Blended', style: 'primary' },
-        { label: 'Barista Bar', style: 'subtle' },
+        { label: '8pcs Gift Box', style: 'rose' },
+        { label: '4 Assorted Flavors', style: 'primary' },
       ],
       variants: [
-        { label: 'Flat White', price: 1150 },
-        { label: 'Passion Soda', price: 2150 },
-        { label: 'Milo Crunch (Lrg)', price: 2200 },
-        { label: 'Nutella Frostino', price: 2500 },
+        { label: 'Box of 8pcs', price: 2500 },
+      ],
+    },
+    {
+      id: 'bb-raspberry-meringue',
+      category: 'seasonal-food',
+      name: 'Raspberry Meringue',
+      description: 'Delicate vanilla sponge layered with berry cream, tart raspberry coulis, and toasted torch-kissed Swiss meringue.',
+      image: 'assets/images/menu/raspberry-meringue.jpg',
+      tags: [
+        { label: 'Seasonal Special', style: 'rose' },
+        { label: 'Toasted Meringue', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1400 },
+        { label: 'Full Cake', price: 16500 },
+      ],
+    },
+    {
+      id: 'bb-tiramisu-tart',
+      category: 'seasonal-food',
+      name: 'Tiramisu Tart',
+      description: 'Crisp fluted tart shell layered with espresso-soaked sponge, dark chocolate ganache, and piped mascarpone cream.',
+      image: 'assets/images/menu/tiramisu-tart.jpg',
+      tags: [
+        { label: 'Seasonal Special', style: 'rose' },
+        { label: 'Espresso & Cocoa', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1550 },
+        { label: 'Full Cake', price: 15000 },
+      ],
+    },
+    {
+      id: 'bb-choco-cashew-delight',
+      category: 'seasonal-food',
+      name: 'Chocolate Cashew Nuts Delight',
+      description: 'Decadent layered chocolate mousse cake loaded with toasted Sri Lankan cashews and glossy chocolate glaze.',
+      image: 'assets/images/menu/chocolate-cashew-nuts-delight.jpg',
+      tags: [
+        { label: 'Seasonal Special', style: 'rose' },
+        { label: 'Toasted Cashews', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1650 },
+        { label: 'Full Cake', price: 16500 },
+      ],
+    },
+    {
+      id: 'bb-velvet-triangle',
+      category: 'seasonal-food',
+      name: 'Velvet Triangle',
+      description: 'Showstopping geometric red velvet layer slice coated in creamy frosting and festive golden crumb coating.',
+      image: 'assets/images/menu/velvet-triangle.jpg',
+      tags: [
+        { label: 'Festive Slice', style: 'rose' },
+        { label: 'Red Velvet', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 1450 },
+      ],
+    },
+    {
+      id: 'bb-blondie',
+      category: 'seasonal-food',
+      name: 'Blondie',
+      description: 'Chewy caramelized brown-butter blondie square studded with dark chocolate chips and crisp cookie chunks.',
+      image: 'assets/images/menu/blondie.jpg',
+      tags: [
+        { label: 'Seasonal Bake', style: 'primary' },
+        { label: 'Brown Butter', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Slice', price: 780 },
+      ],
+    },
+    {
+      id: 'bb-ginger-man-pack',
+      category: 'seasonal-food',
+      name: 'Ginger Man Pack (5 nos)',
+      description: 'Spiced festive gingerbread cookies hand-decorated with cheerful royal icing—5 charming cookies per pack.',
+      image: 'assets/images/menu/ginger-man-pack.jpg',
+      tags: [
+        { label: 'Festive Pack', style: 'rose' },
+        { label: '5 Cookies', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Pack (5 nos)', price: 850 },
       ],
     },
 
-    // --- SIP THE CHRISTMAS MAGIC — OFFICIAL FESTIVE DRINKS MENU (9 Real Butter Boutique Drinks) ---
+    // =========================================================================
+    // 5. SIP THE CHRISTMAS MAGIC — OFFICIAL FESTIVE DRINKS (9 Real Drinks)
+    // =========================================================================
     {
       id: 'bb-xmas-raspberry-magic',
       category: 'festive-drinks',
@@ -399,10 +929,68 @@
         { label: 'Standard', price: 1100 },
       ],
     },
+
+    // =========================================================================
+    // 6. SPECIALTY COFFEE, MATCHA & BEVERAGES (Official Rosmead Bar Menu)
+    // =========================================================================
+    {
+      id: 'bb-iced-matcha',
+      category: 'coffee-beverages',
+      name: 'BB Kyoto Iced Matcha Latte Bar',
+      description: 'Ceremonial-grade Kyoto Japanese green matcha whisked over chilled milk—available Sweetened, Unsweetened, Strawberry, Vanilla, or Banana Matcha.',
+      image: 'https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=900&q=85',
+      tags: [
+        { label: 'Kyoto Ceremonial', style: 'rose' },
+        { label: 'Rosmead Bar', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Reg (Sweet)', price: 1800 },
+        { label: 'Lrg (Sweet)', price: 2100 },
+        { label: 'Strawberry (Lrg)', price: 2250 },
+        { label: 'Vanilla (Lrg)', price: 2250 },
+        { label: 'Banana (Lrg)', price: 2300 },
+        { label: 'Unsweet (Lrg)', price: 2450 },
+      ],
+    },
+    {
+      id: 'bb-iced-latte-macchiato',
+      category: 'coffee-beverages',
+      name: 'Iced Latte, Vanilla & Salted Caramel',
+      description: 'Freshly pulled double espresso poured over crystal ice and cold milk—choose classic Iced Latte, Iced Vanilla Latte, or Salted Caramel Macchiato.',
+      image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85',
+      tags: [
+        { label: 'Chilled Brew', style: 'primary' },
+        { label: 'Rosmead Bar', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Iced Latte (Reg)', price: 1300 },
+        { label: 'Iced Latte (Lrg)', price: 1650 },
+        { label: 'Iced Vanilla (Lrg)', price: 1900 },
+        { label: 'Salted Caramel (Lrg)', price: 1900 },
+      ],
+    },
+    {
+      id: 'bb-flat-white-frostino',
+      category: 'coffee-beverages',
+      name: 'Flat White, Milo Crunch & Frostinos',
+      description: 'Velvety hot Flat White, refreshing Passion Soda Bubbles, signature Milo Crunch, and our rich blended Nutella Frostino.',
+      image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85',
+      tags: [
+        { label: 'Hot & Blended', style: 'primary' },
+        { label: 'Barista Bar', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Flat White', price: 1150 },
+        { label: 'Passion Soda', price: 2150 },
+        { label: 'Milo Crunch (Lrg)', price: 2200 },
+        { label: 'Nutella Frostino', price: 2500 },
+      ],
+    },
   ];
 
   // Application State
   let activeCategory = 'all';
+  let searchQuery = '';
   const selectedVariantIdx = {};
   MENU_ITEMS.forEach((item) => {
     selectedVariantIdx[item.id] = 0;
@@ -414,6 +1002,8 @@
   const siteHeader = document.getElementById('site-header');
   const menuGrid = document.getElementById('menu-grid');
   const categoryTabs = document.getElementById('category-tabs');
+  const menuSearchInput = document.getElementById('menu-search-input');
+  const menuCountEl = document.getElementById('menu-result-count');
   const navCartCount = document.getElementById('nav-cart-count');
   const openCartBtn = document.getElementById('open-cart-btn');
   const footerOpenCart = document.getElementById('footer-open-cart');
@@ -510,9 +1100,47 @@
   // Menu Rendering & Variant Selection
   // =========================================================================
   function renderMenu() {
-    const filtered = activeCategory === 'all'
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter((item) => item.category === activeCategory);
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = MENU_ITEMS.filter((item) => {
+      const catMatch = activeCategory === 'all' || item.category === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const haystack = [
+        item.name,
+        item.description,
+        CATEGORY_LABELS[item.category] || '',
+        ...item.variants.map((v) => v.label),
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (menuCountEl) {
+      menuCountEl.textContent = `Showing ${filtered.length} of ${MENU_ITEMS.length} official items`;
+    }
+
+    if (filtered.length === 0) {
+      menuGrid.innerHTML = `
+        <div class="menu-empty-state">
+          <p>No menu items match "<strong>${searchQuery.replace(/</g, '&lt;')}</strong>".</p>
+          <button type="button" class="btn btn-outline-gold btn-sm" id="reset-menu-search">Show All Items</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('reset-menu-search');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          searchQuery = '';
+          activeCategory = 'all';
+          if (menuSearchInput) menuSearchInput.value = '';
+          categoryTabs.querySelectorAll('.cat-tab').forEach((tab) => {
+            const isAll = tab.dataset.category === 'all';
+            tab.classList.toggle('active', isAll);
+            tab.setAttribute('aria-selected', String(isAll));
+          });
+          renderMenu();
+        });
+      }
+      return;
+    }
 
     menuGrid.innerHTML = filtered
       .map((item) => {
@@ -541,7 +1169,7 @@
         return `
           <article class="product-card" data-product-card="${item.id}">
             <div class="product-media">
-              <img src="${item.image}" onerror="this.onerror=null;this.src='assets/images/cake-chocolate.jpg';" alt="${item.name}" loading="lazy" />
+              <img src="${item.image}" onerror="this.onerror=null;this.src='assets/images/menu/double-chocolate-fudge-cake.jpg';" alt="${item.name}" loading="lazy" />
               <div class="product-tags">${tagsHtml}</div>
             </div>
             <div class="product-body">
@@ -568,6 +1196,14 @@
         `;
       })
       .join('');
+  }
+
+  // Handle instant menu search
+  if (menuSearchInput) {
+    menuSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
   }
 
   // Handle category filter clicks
