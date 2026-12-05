@@ -948,7 +948,8 @@
   );
   sections.forEach((sec) => sectionObserver.observe(sec));
 
-  // Scroll Reveal Observer
+  // Scroll Reveal Observer (responsive-safe: reveals early & never leaves elements stuck hidden)
+  const revealEls = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -958,9 +959,23 @@
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
   );
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  revealEls.forEach((el) => revealObserver.observe(el));
+
+  function revealVisibleElements() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 60) {
+        el.classList.add('visible');
+        revealObserver.unobserve(el);
+      }
+    });
+  }
+  window.addEventListener('scroll', revealVisibleElements, { passive: true });
+  revealVisibleElements();
 
   // Set current year in footer
   const yearEl = document.getElementById('current-year');
