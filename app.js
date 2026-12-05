@@ -11,6 +11,7 @@
 
   // Category display names
   const CATEGORY_LABELS = {
+    'festive-drinks': 'Sip the Christmas Magic ✨',
     'signature-cakes': 'Signature Cakes',
     'cheesecakes': 'Cheesecakes',
     'brownies-bars': 'Brownies & Bakes',
@@ -28,10 +29,10 @@
     },
     'offer-pairing': {
       id: 'offer-pairing',
-      name: 'Tres Leches & Iced Latte Pairing',
-      variant: 'Signature Tres Leches Slice + Iced Latte',
-      price: 2750,
-      image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
+      name: 'Sip the Christmas Magic — Duo Pack',
+      variant: 'Any 2 Festive Drinks',
+      price: 3500,
+      image: 'assets/images/christmas-drinks-poster.jpg',
     },
     'offer-tastingbox': {
       id: 'offer-tastingbox',
@@ -293,6 +294,134 @@
         { label: 'Passion Soda', price: 2150 },
         { label: 'Milo Crunch (Lrg)', price: 2200 },
         { label: 'Nutella Frostino', price: 2500 },
+      ],
+    },
+
+    // --- SIP THE CHRISTMAS MAGIC — OFFICIAL FESTIVE DRINKS MENU (9 Real Butter Boutique Drinks) ---
+    {
+      id: 'bb-xmas-raspberry-magic',
+      category: 'festive-drinks',
+      name: 'Raspberry Magic',
+      description: 'Tri-layered chilled cocoa, creamy milk, and whipped pink raspberry foam finished with festive holiday sprinkles.',
+      image: 'assets/images/drink-raspberry-magic.jpg',
+      tags: [
+        { label: 'Christmas Special', style: 'rose' },
+        { label: 'Iced Layered', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1650 },
+      ],
+    },
+    {
+      id: 'bb-xmas-choco-mocha-frappe',
+      category: 'festive-drinks',
+      name: 'Choco Mocha Frappe',
+      description: 'Rich blended Belgian chocolate and specialty espresso frappe crowned with fluffy whipped cream, choco chips, and a candy cane.',
+      image: 'assets/images/drink-choco-mocha.jpg',
+      tags: [
+        { label: 'Festive Frappe', style: 'rose' },
+        { label: 'Candy Cane', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Standard', price: 2050 },
+      ],
+    },
+    {
+      id: 'bb-xmas-banana-milo',
+      category: 'festive-drinks',
+      name: 'Banana Milo',
+      description: 'Nostalgic Sri Lankan Milo chocolate malt layered beneath velvety chilled banana milk and dusted with rich Milo powder.',
+      image: 'assets/images/drink-banana-milo.jpg',
+      tags: [
+        { label: 'Christmas Special', style: 'rose' },
+        { label: 'Colombo Classic', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1850 },
+      ],
+    },
+    {
+      id: 'bb-xmas-banana-cloud',
+      category: 'festive-drinks',
+      name: 'Banana Cloud',
+      description: 'Ultra-creamy whipped banana milk topped with a cloud of vanilla cream and luscious golden caramel drizzle.',
+      image: 'assets/images/drink-banana-cloud.jpg',
+      tags: [
+        { label: 'Creamy Cloud', style: 'rose' },
+        { label: 'Caramel Swirl', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Standard', price: 2050 },
+      ],
+    },
+    {
+      id: 'bb-xmas-nutella-bliss',
+      category: 'festive-drinks',
+      name: 'Nutella Bliss',
+      description: 'Indulgent chilled milk swirled over real hazelnut Nutella chocolate fudge—smooth, rich, and irresistibly comforting.',
+      image: 'assets/images/drink-nutella-bliss.jpg',
+      tags: [
+        { label: 'Real Nutella', style: 'rose' },
+        { label: 'Chilled', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1900 },
+      ],
+    },
+    {
+      id: 'bb-xmas-pink-frost',
+      category: 'festive-drinks',
+      name: 'Pink Frost',
+      description: 'Butter Boutique’s signature berry-pink festive creation swirled with strawberry cream, whipped frosting, and a classic candy cane.',
+      image: 'assets/images/drink-pink-frost.jpg',
+      tags: [
+        { label: 'Signature Pink', style: 'rose' },
+        { label: 'Limited Edition', style: 'primary' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1850 },
+      ],
+    },
+    {
+      id: 'bb-xmas-tiramisu-mocha',
+      category: 'festive-drinks',
+      name: 'Tiramisu Mocha',
+      description: 'Bold dark mocha espresso layered beneath silky tiramisu-inspired mascarpone milk and dusted with fine cocoa.',
+      image: 'assets/images/drink-tiramisu-mocha.jpg',
+      tags: [
+        { label: 'Coffee Lover', style: 'primary' },
+        { label: 'Christmas Special', style: 'rose' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1850 },
+      ],
+    },
+    {
+      id: 'bb-xmas-mango-matcha',
+      category: 'festive-drinks',
+      name: 'Mango Paradise Matcha',
+      description: 'Tropical golden Sri Lankan mango puree layered with chilled milk and ceremonial Kyoto green matcha—bright and refreshing.',
+      image: 'assets/images/drink-mango-matcha.jpg',
+      tags: [
+        { label: 'Kyoto Matcha', style: 'rose' },
+        { label: 'Tropical Mango', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1950 },
+      ],
+    },
+    {
+      id: 'bb-xmas-banana-shot',
+      category: 'festive-drinks',
+      name: 'Banana Cool Shot',
+      description: 'A punchy chilled espresso shot poured over velvety banana cream—the ultimate sweet afternoon pick-me-up.',
+      image: 'assets/images/drink-banana-shot.jpg',
+      tags: [
+        { label: 'Espresso Shot', style: 'primary' },
+        { label: 'Festive Mini', style: 'subtle' },
+      ],
+      variants: [
+        { label: 'Standard', price: 1100 },
       ],
     },
   ];
