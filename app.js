@@ -241,44 +241,48 @@
       ],
     },
 
-    // --- SPECIALTY COFFEE & BEVERAGES (3) ---
+    // --- SPECIALTY COFFEE & BEVERAGES (Exact Uber Eats Rosmead Place LKR Prices) ---
     {
       id: 'bb-iced-matcha',
       category: 'coffee-beverages',
-      name: 'Iced Matcha & Strawberry Matcha Latte',
-      description: 'Ceremonial-grade Japanese green matcha whisked over chilled milk—available classic, sweetened, or layered with house strawberry compote.',
+      name: 'BB Kyoto Iced Matcha Latte Bar',
+      description: 'Ceremonial-grade Kyoto Japanese green matcha whisked over chilled milk—available Sweetened, Unsweetened, Strawberry, Vanilla, or Banana Matcha.',
       image: 'https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=900&q=85',
       tags: [
-        { label: 'Colombo Favorite', style: 'rose' },
-        { label: 'Ceremonial Grade', style: 'subtle' },
+        { label: 'Kyoto Ceremonial', style: 'rose' },
+        { label: 'Uber Eats Price', style: 'subtle' },
       ],
       variants: [
-        { label: 'Regular', price: 1800 },
-        { label: 'Large', price: 2100 },
-        { label: 'Strawberry Matcha', price: 2450 },
+        { label: 'Reg (Sweet)', price: 1800 },
+        { label: 'Lrg (Sweet)', price: 2100 },
+        { label: 'Strawberry (Lrg)', price: 2250 },
+        { label: 'Vanilla (Lrg)', price: 2250 },
+        { label: 'Banana (Lrg)', price: 2300 },
+        { label: 'Unsweet (Lrg)', price: 2450 },
       ],
     },
     {
       id: 'bb-iced-latte-macchiato',
       category: 'coffee-beverages',
-      name: 'Iced Latte & Salted Caramel Macchiato',
-      description: 'Freshly pulled double espresso poured over crystal ice and velvety cold milk, with optional house-crafted salted caramel drizzle.',
+      name: 'Iced Latte, Vanilla & Salted Caramel',
+      description: 'Freshly pulled double espresso poured over crystal ice and cold milk—choose classic Iced Latte, Iced Vanilla Latte, or Salted Caramel Macchiato.',
       image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Chilled Brew', style: 'primary' },
-        { label: 'House Roast', style: 'subtle' },
+        { label: 'Uber Eats Price', style: 'subtle' },
       ],
       variants: [
         { label: 'Iced Latte (Reg)', price: 1300 },
         { label: 'Iced Latte (Lrg)', price: 1650 },
-        { label: 'Salted Caramel', price: 1900 },
+        { label: 'Iced Vanilla (Lrg)', price: 1900 },
+        { label: 'Salted Caramel (Lrg)', price: 1900 },
       ],
     },
     {
       id: 'bb-flat-white-frostino',
       category: 'coffee-beverages',
-      name: 'Flat White, Vanilla Latte & Nutella Frostino',
-      description: 'From silky hot specialty Flat Whites to chilled Iced Vanilla Lattes and our signature blended Nutella Frostino.',
+      name: 'Flat White, Milo Crunch & Frostinos',
+      description: 'Velvety hot Flat White, refreshing Passion Soda Bubbles, signature Milo Crunch, and our rich blended Nutella Frostino.',
       image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Hot & Blended', style: 'primary' },
@@ -286,7 +290,8 @@
       ],
       variants: [
         { label: 'Flat White', price: 1150 },
-        { label: 'Iced Vanilla Latte', price: 1650 },
+        { label: 'Passion Soda', price: 2150 },
+        { label: 'Milo Crunch (Lrg)', price: 2200 },
         { label: 'Nutella Frostino', price: 2500 },
       ],
     },
