@@ -1,0 +1,16 @@
+{
+  "name": "Butter Boutique — Colombo Patisserie & Café",
+  "short_name": "Butter Boutique",
+  "description": "Handcrafted artisanal cakes, Signature Tres Leches, Burnt Basque Cheesecake, and specialty coffee at 70 Rosmead Pl, Colombo 00700.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#141210",
+  "theme_color": "#141210",
+  "icons": [
+    {
+      "src": "assets/images/butter-boutique-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

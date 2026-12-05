@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace YOUR-USERNAME with your GitHub username before deploying to GitHub Pages
+Sitemap: https://YOUR-USERNAME.github.io/butter-boutique/sitemap.xml
