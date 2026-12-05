@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Butter Boutique Colombo GitHub Pages Sitemap
-Sitemap: https://asinduadithya13.github.io/butter-boutique/sitemap.xml
+Sitemap: https://butter-boutique-lk.github.io/sitemap.xml
