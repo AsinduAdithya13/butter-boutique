@@ -12,61 +12,52 @@
   // Category display names
   const CATEGORY_LABELS = {
     'festive-drinks': 'Sip the Christmas Magic ✨',
-    'signature-cakes': 'Signature Cakes',
+    'signature-cakes': 'Cake Slices',
     'cheesecakes': 'Cheesecakes',
-    'brownies-bars': 'Brownies & Bakes',
-    'coffee-beverages': 'Specialty Coffee & Beverages',
+    'brownies-bars': 'Cookies, Rolls & Bakes',
+    'coffee-beverages': 'Coffee, Matcha & Drinks',
   };
 
-  // Curated Butter Boutique Offers Data
+  // Highlighted Authentic Butter Boutique Items (Exact Published LKR Prices — No Invented Combos)
   const OFFERS = {
-    'offer-hightea': {
-      id: 'offer-hightea',
-      name: 'The Royal Rosmead High-Tea Platter',
-      variant: 'Serves 2 (Save 15%)',
-      price: 8900,
-      image: 'https://images.unsplash.com/photo-1772369241885-8597e9405ce3?auto=format&fit=crop&w=600&q=80',
+    'highlight-tres-leches': {
+      id: 'bb-tres-leches',
+      name: 'Tres Leches (Slice)',
+      variant: 'Slice',
+      price: 1750,
+      image: 'https://images.unsplash.com/photo-1776267067895-3047149a69cf?auto=format&fit=crop&w=600&q=80',
     },
-    'offer-pairing': {
-      id: 'offer-pairing',
-      name: 'Sip the Christmas Magic — Duo Pack',
-      variant: 'Any 2 Festive Drinks',
-      price: 3500,
-      image: 'assets/images/christmas-drinks-poster.jpg',
-    },
-    'offer-tastingbox': {
-      id: 'offer-tastingbox',
-      name: 'Butter Boutique Signature Tasting Box',
-      variant: 'Tres Leches, Burnt Cheesecake, Choco Fudge & Rolls',
-      price: 6850,
-      image: 'https://images.unsplash.com/photo-1610763021012-155638699c86?auto=format&fit=crop&w=600&q=80',
+    'highlight-pistachio-can': {
+      id: 'bb-pistachio-white-choco',
+      name: 'Pistachio Mousse Cake Can',
+      variant: 'Cake Can',
+      price: 2200,
+      image: 'https://images.unsplash.com/photo-1716579862099-acd0967de37b?auto=format&fit=crop&w=600&q=80',
     },
   };
 
-  // Authentic Butter Boutique (70 Rosmead Pl, Colombo 07) Menu Catalog (LKR)
+  // 100% Authentic Butter Boutique (70 Rosmead Pl, Colombo 00700) Menu — Exact Published LKR Prices
   const MENU_ITEMS = [
-    // --- SIGNATURE CAKES (6) ---
+    // --- CAKE SLICES (6 Verified Items) ---
     {
       id: 'bb-tres-leches',
       category: 'signature-cakes',
-      name: 'Signature Tres Leches Cake',
-      description: 'Butter Boutique’s iconic airy sponge cake lovingly soaked in three rich milks and finished with clouds of lightly sweetened whipped cream.',
+      name: 'Tres Leches',
+      description: 'Butter Boutique’s iconic airy sponge cake soaked in three milks and topped with light whipped cream.',
       image: 'https://images.unsplash.com/photo-1776267067895-3047149a69cf?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: '#1 Signature', style: 'rose' },
-        { label: 'Three-Milk Sponge', style: 'primary' },
+        { label: 'Rosmead Menu', style: 'primary' },
       ],
       variants: [
         { label: 'Slice', price: 1750 },
-        { label: '1kg Full Cake', price: 12500 },
-        { label: '2kg Full Cake', price: 23500 },
       ],
     },
     {
       id: 'bb-double-choco-fudge',
       category: 'signature-cakes',
       name: 'Double Chocolate Fudge Cake',
-      description: 'Rich, velvety layers of deep cocoa sponge drenched in luscious Belgian chocolate fudge frosting—a timeless Colombo favorite.',
+      description: 'Rich double-layer cocoa sponge coated in smooth, decadent chocolate fudge frosting.',
       image: 'assets/images/cake-chocolate.jpg',
       tags: [
         { label: 'Bestseller', style: 'rose' },
@@ -74,15 +65,13 @@
       ],
       variants: [
         { label: 'Slice', price: 1550 },
-        { label: '1kg Full Cake', price: 11500 },
-        { label: '2kg Full Cake', price: 21500 },
       ],
     },
     {
       id: 'bb-choco-mousse-raspberry',
       category: 'signature-cakes',
       name: 'Chocolate Mousse & Raspberry',
-      description: 'Decadent dark chocolate sponge layered with airy Belgian chocolate mousse and vibrant tangy raspberry compote crowned with fresh berries.',
+      description: 'Velvety dark chocolate cake layered with airy chocolate mousse and vibrant raspberry compote.',
       image: 'assets/images/hero-cake.jpg',
       tags: [
         { label: 'House Favorite', style: 'primary' },
@@ -90,65 +79,60 @@
       ],
       variants: [
         { label: 'Slice', price: 1600 },
-        { label: '1kg Full Cake', price: 12000 },
-        { label: '2kg Full Cake', price: 22500 },
       ],
     },
     {
-      id: 'bb-raspberry-velvet',
+      id: 'bb-raspberry-meringue',
       category: 'signature-cakes',
-      name: 'Raspberry Meringue & Velvet Cake',
-      description: 'Delicate berry-kissed sponge layered with silky vanilla mascarpone, crisp meringue accents, and fresh ruby raspberries.',
+      name: 'Raspberry Meringue Cake',
+      description: 'Delicate sponge layered with sweet berry cream, crisp meringue, and tart raspberry notes.',
       image: 'assets/images/cake-redvelvet.jpg',
       tags: [
-        { label: 'Rosmead Classic', style: 'rose' },
-        { label: 'Fresh Berry', style: 'subtle' },
+        { label: 'Rosmead Menu', style: 'rose' },
+        { label: 'Berry Meringue', style: 'subtle' },
       ],
       variants: [
         { label: 'Slice', price: 1400 },
-        { label: '1kg Full Cake', price: 10800 },
-        { label: '2kg Full Cake', price: 20200 },
       ],
     },
     {
-      id: 'bb-nutella-salted-caramel',
+      id: 'bb-dark-choco-nutella',
       category: 'signature-cakes',
-      name: 'Nutella & Dark Choco Salted Caramel',
-      description: 'Choose between Butter Boutique’s iconic whipped Nutella Hazelnut Cake or intense Dark Chocolate Salted Caramel layered with glossy ganache.',
+      name: 'Dark Choco Salted Caramel & Nutella Cake',
+      description: 'Choose between Butter Boutique’s Dark Chocolate Salted Caramel, Black Forest, or signature Nutella Cake slice.',
       image: 'https://images.unsplash.com/photo-1587848882769-7b46e062b0e4?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Crowd Favorite', style: 'primary' },
-        { label: 'Real Nutella', style: 'subtle' },
+        { label: 'Rich Cocoa', style: 'subtle' },
       ],
       variants: [
-        { label: 'Salted Caramel Slice', price: 1600 },
+        { label: 'Salted Caramel', price: 1600 },
+        { label: 'Black Forest', price: 1650 },
         { label: 'Nutella Slice', price: 1700 },
-        { label: '1kg Full Cake', price: 13200 },
       ],
     },
     {
       id: 'bb-pistachio-white-choco',
       category: 'signature-cakes',
-      name: 'Pistachio White Chocolate',
-      description: 'Fragrant roasted pistachio sponge paired with silky white chocolate cream—also available as our viral Pistachio Mousse Cake Can.',
+      name: 'Pistachio White Chocolate & Mousse Can',
+      description: 'Roasted pistachio cake paired with smooth white chocolate cream—available as a slice or our famous Pistachio Mousse Cake Can.',
       image: 'https://images.unsplash.com/photo-1716579862099-acd0967de37b?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Viral Cake Can', style: 'rose' },
-        { label: 'Roasted Pistachio', style: 'subtle' },
+        { label: 'Pistachio', style: 'subtle' },
       ],
       variants: [
         { label: 'Slice', price: 1650 },
         { label: 'Mousse Can', price: 2200 },
-        { label: '1kg Full Cake', price: 13500 },
       ],
     },
 
-    // --- CHEESECAKES (3) ---
+    // --- CHEESECAKES (3 Verified Items) ---
     {
       id: 'bb-burnt-cheesecake',
       category: 'cheesecakes',
-      name: 'Burnt Basque Cheesecake',
-      description: 'Butter Boutique’s famous deeply caramelized San Sebastian cheesecake with an ultra-creamy, melt-in-the-mouth custardy center.',
+      name: 'Burnt Cheesecake',
+      description: 'Butter Boutique’s signature caramelized Burnt Basque Cheesecake with an ultra-creamy custardy center.',
       image: 'https://images.unsplash.com/photo-1623659194932-2029be969235?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Bestseller', style: 'rose' },
@@ -156,15 +140,13 @@
       ],
       variants: [
         { label: 'Slice', price: 2600 },
-        { label: '1kg Full Cake', price: 15800 },
-        { label: '2kg Full Cake', price: 29500 },
       ],
     },
     {
       id: 'bb-blueberry-cheesecake',
       category: 'cheesecakes',
-      name: 'Blueberry Baked Cheesecake',
-      description: 'Velvety slow-baked cream cheesecake resting on a golden buttery biscuit base, crowned with rich whole-berry blueberry compote.',
+      name: 'Blueberry Cheesecake',
+      description: 'Creamy baked cheesecake on a buttery biscuit crust topped with rich whole-berry blueberry compote.',
       image: 'https://images.unsplash.com/photo-1578294178279-bb0fac077249?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Rosmead Classic', style: 'primary' },
@@ -172,15 +154,13 @@
       ],
       variants: [
         { label: 'Slice', price: 2400 },
-        { label: '1kg Full Cake', price: 14800 },
-        { label: '2kg Full Cake', price: 27500 },
       ],
     },
     {
       id: 'bb-japanese-cheesecake',
       category: 'cheesecakes',
-      name: 'Japanese Cotton Cheesecake',
-      description: 'Feather-light, soufflé-soft Japanese baked cheesecake with delicate vanilla notes and an irresistibly airy, cloud-like texture.',
+      name: 'Japanese Cheesecake',
+      description: 'Feather-light, soufflé-soft Japanese baked cheesecake with delicate vanilla flavor.',
       image: 'https://images.unsplash.com/photo-1778448528845-db6bb69c3298?auto=format&fit=crop&w=900&q=85',
       tags: [
         { label: 'Light & Fluffy', style: 'primary' },
@@ -188,57 +168,52 @@
       ],
       variants: [
         { label: 'Slice', price: 1700 },
-        { label: 'Whole Cake', price: 10500 },
       ],
     },
 
-    // --- BROWNIES & BAKES (3) ---
-    {
-      id: 'bb-cookie-dough-brownie',
-      category: 'brownies-bars',
-      name: 'Cookie Dough Fudge Brownies',
-      description: 'Dense, crackly-top dark chocolate fudge brownies layered with indulgent brown-butter chocolate chip cookie dough.',
-      image: 'https://images.unsplash.com/photo-1610763021012-155638699c86?auto=format&fit=crop&w=900&q=85',
-      tags: [
-        { label: 'Fudgy', style: 'rose' },
-        { label: 'Small Batch', style: 'subtle' },
-      ],
-      variants: [
-        { label: 'Single Bar', price: 1100 },
-        { label: 'Box of 4', price: 4200 },
-        { label: 'Box of 8', price: 7900 },
-      ],
-    },
+    // --- COOKIES, ROLLS & BAKES (3 Verified Rosmead Items) ---
     {
       id: 'bb-cinnamon-nutella-rolls',
       category: 'brownies-bars',
-      name: 'Warm Cinnamon & Nutella Rolls',
-      description: 'Pillow-soft brioche spirals swirled with Ceylon cinnamon sugar or warm Nutella and glazed with vanilla bean cream cheese icing.',
+      name: 'Cinnamon Roll & Nutella Roll',
+      description: 'Soft baked brioche spirals swirled with Ceylon cinnamon sugar or creamy Nutella.',
       image: 'https://images.unsplash.com/photo-1764281469526-e1c378515e6f?auto=format&fit=crop&w=900&q=85',
       tags: [
-        { label: 'Baked Warm', style: 'primary' },
-        { label: 'Brioche Dough', style: 'subtle' },
+        { label: 'Baked Fresh', style: 'primary' },
+        { label: 'Rosmead Menu', style: 'subtle' },
       ],
       variants: [
         { label: 'Cinnamon Roll', price: 1250 },
         { label: 'Nutella Roll', price: 1250 },
-        { label: 'Box of 4', price: 4800 },
       ],
     },
     {
-      id: 'bb-butter-cake-cookies',
+      id: 'bb-butter-cake-ribbon',
       category: 'brownies-bars',
-      name: 'BB Butter Cake & Choco Chip Cookies',
-      description: 'Our namesake pure-butter Sri Lankan butter cake (250g loaf) or chewy sea-salt Belgian chocolate chip cookies (pack of 3).',
-      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85',
+      name: 'BB Butter Cake & Ribbon Cake',
+      description: 'Butter Boutique’s signature 250g pure-butter cake loaf or classic Sri Lankan Ribbon Cake slice.',
+      image: 'https://images.unsplash.com/photo-1772369241885-8597e9405ce3?auto=format&fit=crop&w=900&q=85',
       tags: [
-        { label: 'Pure Butter', style: 'primary' },
-        { label: 'Tea-Time Classic', style: 'subtle' },
+        { label: 'Pure Butter', style: 'rose' },
+        { label: 'House Staple', style: 'subtle' },
       ],
       variants: [
         { label: 'BB Butter Cake (250g)', price: 1150 },
-        { label: 'Choco Cookies (3pk)', price: 1150 },
         { label: 'Ribbon Cake Slice', price: 1150 },
+      ],
+    },
+    {
+      id: 'bb-choco-chip-cookies',
+      category: 'brownies-bars',
+      name: 'Chocolate Chip Cookies',
+      description: 'Warm, chewy pure-butter cookies loaded with melted chocolate chips (pack of 3 cookies).',
+      image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85',
+      tags: [
+        { label: 'Pack of 3', style: 'primary' },
+        { label: 'Pure Butter', style: 'subtle' },
+      ],
+      variants: [
+        { label: '3 Cookies', price: 1150 },
       ],
     },
 
@@ -668,9 +643,15 @@
     }
   });
 
-  // Claim Special Offers buttons
+  // Claim Special Highlights buttons & jump-to-festive helper
   document.querySelectorAll('.claim-offer-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.jumpCategory) {
+        const targetTab = categoryTabs.querySelector(`[data-category="${btn.dataset.jumpCategory}"]`);
+        if (targetTab) targetTab.click();
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       const offer = OFFERS[btn.dataset.offerId];
       if (!offer) return;
       addToCart(offer);
