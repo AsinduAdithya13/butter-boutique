@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 # Butter Boutique Colombo GitHub Pages Sitemap
 Sitemap: https://butter-boutique-lk.github.io/sitemap.xml

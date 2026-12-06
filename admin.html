@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en-LK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://butter-boutique-lk.github.io; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self';" />
+  <title>Butter Boutique — Owner Admin Portal</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFF7FA;
+      --card: #FFFFFF;
+      --espresso: #26121A;
+      --muted: #6E5560;
+      --rose: #EC5E93;
+      --rose-dark: #C93A72;
+      --border: #F2D8E3;
+      --ok: #059669;
+      --warn: #D97706;
+      --danger: #DC2626;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--espresso);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* Auth Gate */
+    .auth-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at top right, #FFE4F0, #FFF7FA 55%, #FCEBF3);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(38, 18, 26, 0.08);
+    }
+    .auth-logo {
+      display: block;
+      height: 54px;
+      margin: 0 auto 0.8rem;
+      object-fit: contain;
+    }
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FFF0F6;
+      color: var(--rose-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin: 0 auto 0.75rem;
+    }
+    .auth-header { text-align: center; margin-bottom: 1.4rem; }
+    .auth-header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      margin-bottom: 0.35rem;
+    }
+    .auth-header p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background: #FFF2F7;
+      border: 1px solid var(--border);
+      padding: 0.3rem;
+      border-radius: 12px;
+      margin-bottom: 1.15rem;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.55rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #F36CA0, #D63F78);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(214, 63, 120, 0.25);
+    }
+
+    .field { margin-bottom: 0.95rem; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--espresso);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--espresso);
+      background: #FFFFFF;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(236, 94, 147, 0.16);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #F36CA0, #D63F78);
+      color: #FFFFFF;
+      padding: 0.78rem 1.35rem;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(214, 63, 120, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--espresso);
+      border: 1px solid var(--border);
+      padding: 0.58rem 1rem;
+      font-size: 0.82rem;
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--rose); color: var(--rose-dark); }
+    .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.8rem; }
+    .btn-full { width: 100%; }
+
+    .alert-box {
+      padding: 0.75rem 0.9rem;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-bottom: 0.95rem;
+    }
+    .alert-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .alert-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .alert-warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(38, 18, 26, 0.96);
+      backdrop-filter: blur(12px);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .topbar-brand img {
+      height: 36px;
+      background: #FFF7FA;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .topbar-brand h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.2;
+    }
+    .topbar-brand span { font-size: 0.74rem; color: #F9A8D4; display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .admin-email-chip {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      color: #FDE8F2;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: 0 6px 18px rgba(38, 18, 26, 0.04);
+    }
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.55rem; font-weight: 700; color: var(--espresso); margin-top: 0.25rem; }
+    .stat-val.rose { color: var(--rose-dark); }
+
+    /* Main Nav Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .admin-tab {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: linear-gradient(135deg, #F36CA0, #D63F78);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(214, 63, 120, 0.26);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .filter-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      padding: 0.68rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .filter-search:focus { outline: none; border-color: var(--rose); }
+    .cat-select {
+      padding: 0.68rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--espresso);
+    }
+
+    /* Price Editor Grid */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: 0 6px 18px rgba(38, 18, 26, 0.04);
+    }
+    .price-card.modified {
+      border-color: #EC5E93;
+      box-shadow: 0 8px 22px rgba(236, 94, 147, 0.12);
+    }
+    .price-card-head {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .price-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .price-head-info { flex: 1; min-width: 0; }
+    .price-head-info h3 { font-size: 0.96rem; margin-bottom: 0.2rem; }
+    .price-cat-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .pill-live {
+      background: #FCE7F3;
+      color: #9D174D;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .stock-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stock-toggle input { accent-color: #059669; width: 16px; height: 16px; }
+
+    .variants-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.7rem;
+    }
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .variant-row label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--espresso);
+      flex: 1;
+    }
+    .lkr-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFBFD;
+    }
+    .lkr-prefix {
+      padding: 0.45rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #FFF1F6;
+      border-right: 1px solid var(--border);
+    }
+    .lkr-input {
+      width: 112px;
+      border: none;
+      padding: 0.45rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--espresso);
+      background: transparent;
+      text-align: right;
+    }
+    .lkr-input:focus { outline: none; background: #FFFFFF; }
+
+    .price-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+    .save-hint { font-size: 0.75rem; color: var(--muted); }
+
+    /* Orders & Inquiries Grid */
+    .records-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .record-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: 0 6px 18px rgba(38, 18, 26, 0.04);
+    }
+    .record-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ref-code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .st-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .st-pending, .st-new { background: #FEF3C7; color: #92400E; }
+    .st-confirmed, .st-preparing, .st-reviewing { background: #DBEAFE; color: #1E40AF; }
+    .st-ready, .st-out_for_delivery, .st-quoted { background: #FCE7F3; color: #9D174D; }
+    .st-completed { background: #D1FAE5; color: #065F46; }
+    .st-cancelled { background: #FEE2E2; color: #991B1B; }
+
+    .record-meta { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .record-meta strong { color: var(--espresso); }
+    .record-items {
+      list-style: none;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+      padding: 0.55rem 0;
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .record-items li { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .record-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .record-controls select, .record-controls input {
+      padding: 0.52rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.83rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--espresso);
+      color: #FFFFFF;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(38, 18, 26, 0.25);
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-grid, .records-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Verified Owner Login Gate -->
+  <section class="auth-shell" id="auth-shell">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="assets/images/butter-boutique-wordmark.png" alt="Butter Boutique" class="auth-logo" />
+        <span class="auth-badge">🔒 Hidden Owner Portal</span>
+        <h1>Admin Security Gate</h1>
+        <p>Sign in with the verified Butter Boutique owner email to manage live prices, stock, and customer orders.</p>
+      </div>
+
+      <div class="mode-switch" role="tablist">
+        <button type="button" class="mode-btn active" id="mode-signin-btn">Owner Sign In</button>
+        <button type="button" class="mode-btn" id="mode-setup-btn">First-Time Setup</button>
+      </div>
+
+      <div id="auth-alert" class="alert-box hidden" role="alert"></div>
+
+      <form id="admin-auth-form">
+        <div class="field">
+          <label for="admin-email">Authorized Owner Email</label>
+          <input type="email" id="admin-email" value="asinduadithya13@gmail.com" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" placeholder="Enter strong password (min 8 chars)" autocomplete="current-password" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In Securely</button>
+      </form>
+
+      <div id="verify-panel" class="hidden" style="margin-top: 1rem;">
+        <div class="alert-box alert-warn">
+          <strong>Email Verification Required:</strong> Click the verification link sent to your Gmail inbox, then click <em>"I Verified — Unlock Dashboard"</em>.
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="check-verified-btn" style="flex:1;">I Verified — Unlock Dashboard</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resend-verify-btn">Resend Link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Authenticated Admin Dashboard -->
+  <div id="admin-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <img src="assets/images/butter-boutique-wordmark.png" alt="Butter Boutique" />
+          <div>
+            <h2>Owner Control Panel</h2>
+            <span>Live Cloud Firestore Sync • butter-boutique-lk</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="admin-email-chip" id="signed-in-email"></span>
+          <a href="./" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View Live Site ↗</a>
+          <button type="button" class="btn btn-primary btn-sm" id="signout-btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats-grid" aria-label="Live Summary">
+        <div class="stat-card">
+          <div class="stat-label">Official Menu Items</div>
+          <div class="stat-val" id="stat-total-items">62</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Price Edits</div>
+          <div class="stat-val rose" id="stat-overrides">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Live Orders</div>
+          <div class="stat-val" id="stat-orders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Custom Cake Briefs</div>
+          <div class="stat-val" id="stat-inquiries">0</div>
+        </div>
+      </section>
+
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-panel="prices">💰 Menu Prices &amp; Stock</button>
+        <button type="button" class="admin-tab" data-panel="orders">📦 Live Orders (<span id="tab-orders-cnt">0</span>)</button>
+        <button type="button" class="admin-tab" data-panel="inquiries">🎂 Custom Cakes (<span id="tab-inq-cnt">0</span>)</button>
+      </nav>
+
+      <!-- Panel 1: Menu Prices & Stock -->
+      <section id="panel-prices">
+        <div class="filter-bar">
+          <input type="search" id="admin-menu-search" class="filter-search" placeholder="Search any cake, cheesecake, eclair, or drink..." />
+          <select id="admin-cat-filter" class="cat-select" aria-label="Filter by category">
+            <option value="all">All Categories (62)</option>
+            <option value="signature-cakes">Signature Cakes (24)</option>
+            <option value="cheesecakes">Cheesecakes (6)</option>
+            <option value="pastries-bakes">Tarts, Brownies &amp; Bakes (11)</option>
+            <option value="seasonal-food">Seasonal Treats (9)</option>
+            <option value="festive-drinks">Christmas Drinks (9)</option>
+            <option value="coffee-beverages">Coffee &amp; Matcha (3)</option>
+          </select>
+        </div>
+        <div class="price-grid" id="price-grid"></div>
+      </section>
+
+      <!-- Panel 2: Live Orders -->
+      <section id="panel-orders" class="hidden">
+        <div class="records-list" id="orders-list"></div>
+      </section>
+
+      <!-- Panel 3: Custom Cake Inquiries -->
+      <section id="panel-inquiries" class="hidden">
+        <div class="records-list" id="inquiries-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

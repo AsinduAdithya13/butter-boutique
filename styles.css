@@ -3076,3 +3076,15 @@ button, input, select, textarea {
   transform: translateY(-2px);
   box-shadow: 0 10px 22px rgba(214, 63, 120, 0.34);
 }
+
+.product-card-soldout {
+  opacity: 0.72;
+}
+
+.product-card-soldout .btn-add-cart:disabled {
+  background: #D1D5DB;
+  color: #4B5563;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
