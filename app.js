@@ -1782,8 +1782,11 @@
     }
   }
 
+  let trackingSubscribed = false;
+
   function openTrackerDrawer() {
     if (!trackerDrawer) return;
+    if (!trackingSubscribed) startRealtimeTracking();
     trackerBackdrop.classList.add('open');
     trackerDrawer.classList.add('open');
     trackerBackdrop.setAttribute('aria-hidden', 'false');
@@ -1969,7 +1972,9 @@
   }
 
   function startRealtimeTracking() {
+    if (trackingSubscribed) return;
     if (!window.ButterBoutiqueDB || typeof window.ButterBoutiqueDB.subscribeMyActivity !== 'function') return;
+    trackingSubscribed = true;
     window.ButterBoutiqueDB.subscribeMyActivity({
       onOrders: (orders) => {
         liveOrders = orders;
@@ -1980,6 +1985,9 @@
         liveInquiries = inquiries;
         updateTrackerBadges();
         if (trackerDrawer && trackerDrawer.classList.contains('open')) renderTrackerList();
+      },
+      onError: () => {
+        trackingSubscribed = false;
       },
     });
   }

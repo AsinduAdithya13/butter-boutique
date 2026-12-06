@@ -286,32 +286,40 @@ async function saveCustomInquiry({
   }
 }
 
-// Subscribe to current customer's own Orders & Custom Cake Inquiries in real time
+  // Subscribe to current customer's own Orders & Custom Cake Inquiries in real time
 async function subscribeMyActivity({ onOrders, onInquiries, onError }) {
-  const user = await authReadyPromise;
+  let user = auth.currentUser || currentUser;
+  if (!user) {
+    user = await ensureSignedIn().catch(() => null);
+  }
   if (!user) return () => {};
 
   if (unsubOrders) unsubOrders();
   if (unsubInquiries) unsubInquiries();
 
+  const sortNewest = (a, b) => {
+    const ta = a.createdAt && typeof a.createdAt.toMillis === 'function' ? a.createdAt.toMillis() : Date.now();
+    const tb = b.createdAt && typeof b.createdAt.toMillis === 'function' ? b.createdAt.toMillis() : Date.now();
+    return tb - ta;
+  };
+
+  // Uses built-in single-field ownerUid index for instant availability & strict owner isolation
   const ordersQ = query(
     collection(db, 'orders'),
     where('ownerUid', '==', user.uid),
-    orderBy('createdAt', 'desc'),
     limit(25)
   );
 
   const inquiriesQ = query(
     collection(db, 'customInquiries'),
     where('ownerUid', '==', user.uid),
-    orderBy('createdAt', 'desc'),
     limit(25)
   );
 
   unsubOrders = onSnapshot(
     ordersQ,
     (snap) => {
-      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(sortNewest);
       if (onOrders) onOrders(list);
     },
     (err) => {
@@ -323,7 +331,7 @@ async function subscribeMyActivity({ onOrders, onInquiries, onError }) {
   unsubInquiries = onSnapshot(
     inquiriesQ,
     (snap) => {
-      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(sortNewest);
       if (onInquiries) onInquiries(list);
     },
     (err) => {

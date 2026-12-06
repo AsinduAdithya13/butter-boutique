@@ -2806,12 +2806,12 @@ button, input, select, textarea {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
-  background: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #065F46;
-  padding: 0.7rem 0.9rem;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #A7F3D0;
+  padding: 0.72rem 0.9rem;
   border-radius: 12px;
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   line-height: 1.45;
   margin-bottom: 1rem;
 }
@@ -2857,15 +2857,15 @@ button, input, select, textarea {
 
 .tracker-lookup-msg {
   font-size: 0.82rem;
-  color: var(--text-muted-dark);
+  color: rgba(255, 245, 249, 0.82);
 }
 
 .tracker-lookup-err {
   font-size: 0.8rem;
-  color: #BE123C;
-  background: rgba(244, 63, 94, 0.08);
-  border: 1px solid rgba(244, 63, 94, 0.22);
-  padding: 0.55rem 0.75rem;
+  color: #FECDD3;
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.38);
+  padding: 0.6rem 0.8rem;
   border-radius: 10px;
 }
 
@@ -2923,18 +2923,19 @@ button, input, select, textarea {
 .tracker-empty {
   text-align: center;
   padding: 2rem 1rem;
-  color: var(--text-muted-dark);
+  color: rgba(255, 245, 249, 0.76);
 }
 
 .tracker-empty h3 {
   font-size: 1rem;
-  color: var(--espresso);
+  color: #FFF7FA;
   margin: 0.45rem 0 0.35rem;
 }
 
 .tracker-empty p {
   font-size: 0.85rem;
   line-height: 1.5;
+  color: rgba(255, 245, 249, 0.72);
 }
 
 .tracker-card {
