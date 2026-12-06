@@ -1039,7 +1039,39 @@
   const modalDesc = document.getElementById('modal-desc');
   const modalPreviewText = document.getElementById('modal-preview-text');
   const modalWaLink = document.getElementById('modal-wa-link');
+  const modalTrackBtn = document.getElementById('modal-track-btn');
   const modalCopyBtn = document.getElementById('modal-copy-btn');
+
+  // Live Order & Inquiry Tracker Drawer
+  const openTrackerBtn = document.getElementById('open-tracker-btn');
+  const mobileOpenTracker = document.getElementById('mobile-open-tracker');
+  const footerOpenTracker = document.getElementById('footer-open-tracker');
+  const closeTrackerBtn = document.getElementById('close-tracker-btn');
+  const trackerBackdrop = document.getElementById('tracker-backdrop');
+  const trackerDrawer = document.getElementById('tracker-drawer');
+  const navOrdersCount = document.getElementById('nav-orders-count');
+  const trackerSummary = document.getElementById('tracker-summary');
+  const trackerList = document.getElementById('tracker-list');
+  const trackerOrdersPill = document.getElementById('tracker-orders-pill');
+  const trackerInquiriesPill = document.getElementById('tracker-inquiries-pill');
+  const trackerLookupForm = document.getElementById('tracker-lookup-form');
+  const trackerRefInput = document.getElementById('tracker-ref-input');
+  const trackerLookupResult = document.getElementById('tracker-lookup-result');
+
+  let activeTrackerTab = 'orders';
+  let liveOrders = [];
+  let liveInquiries = [];
+  let isSubmittingOrder = false;
+  let isSubmittingInquiry = false;
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   // Lightbox
   const lightboxModal = document.getElementById('lightbox-modal');
@@ -1447,10 +1479,10 @@
   }
 
   // =========================================================================
-  // WhatsApp Order Formatter & Checkout
+  // Secure Cloud Firestore Order Save + WhatsApp Checkout
   // =========================================================================
-  whatsappCheckoutBtn.addEventListener('click', () => {
-    if (cart.length === 0) return;
+  whatsappCheckoutBtn.addEventListener('click', async () => {
+    if (cart.length === 0 || isSubmittingOrder) return;
 
     const name = document.getElementById('cart-customer-name').value.trim();
     const phone = document.getElementById('cart-customer-phone').value.trim();
@@ -1458,12 +1490,48 @@
     const notes = document.getElementById('cart-order-notes').value.trim();
     const orderType = document.querySelector('input[name="orderType"]:checked')?.value || 'Delivery';
 
-    if (!name || !phone) {
-      cartErrorEl.textContent = 'Please enter your Name and Contact Number to place your order.';
+    if (!name || name.length < 2 || !phone) {
+      cartErrorEl.textContent = 'Please enter your Name and valid Contact Number to place your order.';
+      return;
+    }
+
+    if (orderType === 'Delivery' && address.length < 5) {
+      cartErrorEl.textContent = 'Please enter your Colombo Delivery Address (at least 5 characters).';
       return;
     }
 
     cartErrorEl.textContent = '';
+    isSubmittingOrder = true;
+    const origBtnHtml = whatsappCheckoutBtn.innerHTML;
+    whatsappCheckoutBtn.disabled = true;
+    whatsappCheckoutBtn.textContent = 'Securing Order in Database...';
+
+    let savedRef = null;
+    let dbWarning = '';
+    if (window.ButterBoutiqueDB && typeof window.ButterBoutiqueDB.saveOrder === 'function') {
+      const res = await window.ButterBoutiqueDB.saveOrder({
+        orderType,
+        customerName: name,
+        customerPhone: phone,
+        deliveryAddress: address,
+        notes,
+        cartItems: cart,
+      });
+      if (res.ok) {
+        savedRef = res.orderRef;
+      } else {
+        dbWarning = res.error || '';
+      }
+    }
+
+    isSubmittingOrder = false;
+    whatsappCheckoutBtn.disabled = false;
+    whatsappCheckoutBtn.innerHTML = origBtnHtml;
+
+    if (dbWarning && !savedRef && dbWarning.includes('valid')) {
+      cartErrorEl.textContent = dbWarning;
+      return;
+    }
 
     const grandTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     const itemsText = cart
@@ -1476,10 +1544,15 @@
     const lines = [
       '✨ *NEW ORDER — BUTTER BOUTIQUE COLOMBO* ✨',
       '━━━━━━━━━━━━━━━━━━━━━━',
+    ];
+    if (savedRef) {
+      lines.push(`🆔 *Order ID:* ${savedRef}`);
+    }
+    lines.push(
       `📋 *Order Type:* ${orderType}`,
       `👤 *Customer:* ${name}`,
-      `📞 *Contact:* ${phone}`,
-    ];
+      `📞 *Contact:* ${phone}`
+    );
 
     if (orderType === 'Delivery' && address) {
       lines.push(`📍 *Delivery Address:* ${address}`);
@@ -1502,12 +1575,25 @@
     const formattedMsg = lines.join('\n');
     const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(formattedMsg)}`;
 
+    if (savedRef) {
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast(`Order ${savedRef} saved securely! Live tracking is active.`);
+    } else if (dbWarning) {
+      showToast('WhatsApp bill ready (cloud sync offline).');
+    }
+
     closeCartDrawer();
     openConfirmationModal({
-      title: 'Your Order Bill is Ready!',
-      desc: 'Review your formatted Butter Boutique order below. Click "Open WhatsApp Now" to send directly to our Colombo café team.',
+      title: savedRef ? `Order ${savedRef} Saved!` : 'Your Order Bill is Ready!',
+      desc: savedRef
+        ? 'Your order has been securely recorded in our Firebase database with live status tracking. Click "Open WhatsApp Now" to send directly to our Colombo café team.'
+        : 'Review your formatted Butter Boutique order below. Click "Open WhatsApp Now" to send directly to our Colombo café team.',
       message: formattedMsg,
       waUrl,
+      showTrack: Boolean(savedRef),
+      trackTab: 'orders',
     });
 
     // Attempt to open WhatsApp directly in a new tab as well
@@ -1515,9 +1601,9 @@
   });
 
   // =========================================================================
-  // Custom Cake Inquiry Form
+  // Custom Cake Inquiry Form (Secured with Cloud Firestore Persistence)
   // =========================================================================
-  function buildCustomCakeInquiry() {
+  function collectCustomCakeInput() {
     const occasion = document.getElementById('cc-occasion').value;
     const flavor = document.getElementById('cc-flavor').value;
     const weight = document.querySelector('input[name="weight"]:checked')?.value || '1 kg';
@@ -1533,71 +1619,120 @@
     }
 
     ccErrorEl.textContent = '';
+    return { occasion, flavor, weight, eventDate, cakeMessage, name, phone, notes };
+  }
 
-    const refId = `BB-${Math.floor(1000 + Math.random() * 9000)}`;
+  async function submitCustomCakeInquiry(openWhatsAppImmediately) {
+    if (isSubmittingInquiry) return;
+    const input = collectCustomCakeInput();
+    if (!input) return;
+
+    isSubmittingInquiry = true;
+    const submitBtn = customCakeForm.querySelector('button[type="submit"]');
+    const origSubmitHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving Secure Inquiry...';
+    }
+    if (ccModalSubmitBtn) ccModalSubmitBtn.disabled = true;
+
+    let refId = `BB-CC-${Math.floor(100000 + Math.random() * 900000)}`;
+    let savedToDb = false;
+
+    if (window.ButterBoutiqueDB && typeof window.ButterBoutiqueDB.saveCustomInquiry === 'function') {
+      const res = await window.ButterBoutiqueDB.saveCustomInquiry({
+        occasion: input.occasion,
+        flavor: input.flavor,
+        weight: input.weight,
+        eventDate: input.eventDate,
+        cakeMessage: input.cakeMessage,
+        customerName: input.name,
+        customerPhone: input.phone,
+        notes: input.notes,
+      });
+      if (res.ok) {
+        refId = res.inquiryRef;
+        savedToDb = true;
+      } else if (res.error && res.error.includes('valid')) {
+        ccErrorEl.textContent = res.error;
+        isSubmittingInquiry = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origSubmitHtml;
+        }
+        if (ccModalSubmitBtn) ccModalSubmitBtn.disabled = false;
+        return;
+      }
+    }
+
+    isSubmittingInquiry = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origSubmitHtml;
+    }
+    if (ccModalSubmitBtn) ccModalSubmitBtn.disabled = false;
+
     const message = [
       `🎂 *CUSTOM CAKE INQUIRY (${refId}) — BUTTER BOUTIQUE*`,
       '━━━━━━━━━━━━━━━━━━━━━━',
-      `🎉 *Occasion:* ${occasion}`,
-      `🍰 *Preferred Flavor:* ${flavor}`,
-      `⚖️ *Cake Weight:* ${weight}`,
-      `📅 *Event Date:* ${eventDate}`,
-      `✍️ *Message on Cake:* "${cakeMessage}"`,
+      `🎉 *Occasion:* ${input.occasion}`,
+      `🍰 *Preferred Flavor:* ${input.flavor}`,
+      `⚖️ *Cake Weight:* ${input.weight}`,
+      `📅 *Event Date:* ${input.eventDate}`,
+      `✍️ *Message on Cake:* "${input.cakeMessage}"`,
       '━━━━━━━━━━━━━━━━━━━━━━',
-      `👤 *Client Name:* ${name}`,
-      `📞 *Contact:* ${phone}`,
-      `🎨 *Design & Dietary Notes:* ${notes}`,
+      `👤 *Client Name:* ${input.name}`,
+      `📞 *Contact:* ${input.phone}`,
+      `🎨 *Design & Dietary Notes:* ${input.notes}`,
       '',
       'Kindly advise on availability and bespoke pricing. Thank you! ✨',
     ].join('\n');
 
-    return {
-      refId,
+    const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+    openConfirmationModal({
+      title: savedToDb ? `Inquiry ${refId} Saved Securely!` : `Custom Inquiry ${refId} Ready`,
+      desc: savedToDb
+        ? 'Your bespoke cake brief is saved in our secure database with live quote tracking. Continue in WhatsApp to share reference photos.'
+        : 'Your bespoke cake brief is formatted for our Pastry Atelier team. Continue in WhatsApp to attach reference photos.',
       message,
-      waUrl: `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`,
-    };
+      waUrl,
+      showTrack: savedToDb,
+      trackTab: 'inquiries',
+    });
+
+    if (openWhatsAppImmediately) {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+    showToast(savedToDb ? `Custom Inquiry ${refId} saved to database!` : `Custom Cake Inquiry ${refId} prepared!`);
   }
 
   customCakeForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const inquiry = buildCustomCakeInquiry();
-    if (!inquiry) return;
-
-    openConfirmationModal({
-      title: `Custom Inquiry ${inquiry.refId} Ready`,
-      desc: 'Your bespoke cake brief is formatted for our Pastry Atelier team. Continue in WhatsApp to attach reference photos.',
-      message: inquiry.message,
-      waUrl: inquiry.waUrl,
-    });
-
-    window.open(inquiry.waUrl, '_blank', 'noopener,noreferrer');
-    showToast(`Custom Cake Inquiry ${inquiry.refId} prepared!`);
+    submitCustomCakeInquiry(true);
   });
 
   ccModalSubmitBtn.addEventListener('click', () => {
-    const inquiry = buildCustomCakeInquiry();
-    if (!inquiry) return;
-
-    openConfirmationModal({
-      title: `Inquiry ${inquiry.refId} Saved!`,
-      desc: 'Our Colombo Cake Atelier team will review your celebration details. You can also send this directly via WhatsApp for instant confirmation.',
-      message: inquiry.message,
-      waUrl: inquiry.waUrl,
-    });
-    showToast(`Inquiry ${inquiry.refId} saved successfully!`);
+    submitCustomCakeInquiry(false);
   });
 
   // =========================================================================
-  // Confirmation Modal & Instagram Lightbox
+  // Confirmation Modal & Live Order Tracker Drawer
   // =========================================================================
   let lastModalMessage = '';
+  let lastModalTrackTab = 'orders';
 
-  function openConfirmationModal({ title, desc, message, waUrl }) {
+  function openConfirmationModal({ title, desc, message, waUrl, showTrack = false, trackTab = 'orders' }) {
     modalTitle.textContent = title;
     modalDesc.textContent = desc;
     modalPreviewText.textContent = message;
     modalWaLink.href = waUrl;
     lastModalMessage = message;
+    lastModalTrackTab = trackTab;
+
+    if (modalTrackBtn) {
+      modalTrackBtn.hidden = !showTrack;
+    }
 
     confirmationModal.classList.add('open');
     confirmationModal.setAttribute('aria-hidden', 'false');
@@ -1608,6 +1743,250 @@
     confirmationModal.classList.remove('open');
     confirmationModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+  }
+
+  if (modalTrackBtn) {
+    modalTrackBtn.addEventListener('click', () => {
+      closeConfirmationModal();
+      setTrackerTab(lastModalTrackTab);
+      openTrackerDrawer();
+    });
+  }
+
+  // Status badge label & visual tone mapping
+  const STATUS_META = {
+    pending: { label: 'Pending Confirmation', cls: 'st-pending' },
+    new: { label: 'Received • New', cls: 'st-pending' },
+    reviewing: { label: 'Atelier Reviewing', cls: 'st-progress' },
+    quoted: { label: 'Quote Ready', cls: 'st-ready' },
+    confirmed: { label: 'Confirmed', cls: 'st-progress' },
+    preparing: { label: 'Baking & Preparing', cls: 'st-progress' },
+    ready: { label: 'Ready for Pickup', cls: 'st-ready' },
+    out_for_delivery: { label: 'Out for Delivery', cls: 'st-ready' },
+    completed: { label: 'Completed', cls: 'st-done' },
+    cancelled: { label: 'Cancelled', cls: 'st-cancelled' },
+  };
+
+  function formatFirestoreDate(ts) {
+    if (!ts) return 'Just now';
+    try {
+      const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+      return d.toLocaleString('en-LK', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return 'Just now';
+    }
+  }
+
+  function openTrackerDrawer() {
+    if (!trackerDrawer) return;
+    trackerBackdrop.classList.add('open');
+    trackerDrawer.classList.add('open');
+    trackerBackdrop.setAttribute('aria-hidden', 'false');
+    trackerDrawer.setAttribute('aria-hidden', 'false');
+    if (openTrackerBtn) openTrackerBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    renderTrackerList();
+  }
+
+  function closeTrackerDrawer() {
+    if (!trackerDrawer) return;
+    trackerBackdrop.classList.remove('open');
+    trackerDrawer.classList.remove('open');
+    trackerBackdrop.setAttribute('aria-hidden', 'true');
+    trackerDrawer.setAttribute('aria-hidden', 'true');
+    if (openTrackerBtn) openTrackerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  function setTrackerTab(tabName) {
+    activeTrackerTab = tabName === 'inquiries' ? 'inquiries' : 'orders';
+    document.querySelectorAll('.tracker-tab').forEach((tab) => {
+      const active = tab.dataset.trackerTab === activeTrackerTab;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    renderTrackerList();
+  }
+
+  function updateTrackerBadges() {
+    const total = liveOrders.length + liveInquiries.length;
+    if (navOrdersCount) {
+      navOrdersCount.textContent = String(total);
+      navOrdersCount.hidden = total === 0;
+    }
+    if (trackerOrdersPill) trackerOrdersPill.textContent = String(liveOrders.length);
+    if (trackerInquiriesPill) trackerInquiriesPill.textContent = String(liveInquiries.length);
+    if (trackerSummary) {
+      trackerSummary.textContent =
+        total === 0
+          ? 'Real-time secured tracking'
+          : `${liveOrders.length} order${liveOrders.length === 1 ? '' : 's'} • ${liveInquiries.length} custom cake inquir${liveInquiries.length === 1 ? 'y' : 'ies'}`;
+    }
+  }
+
+  function renderOrderCardHtml(order) {
+    const st = STATUS_META[order.status] || { label: order.status || 'Pending', cls: 'st-pending' };
+    const itemsHtml = Array.isArray(order.items)
+      ? order.items
+          .map(
+            (it) =>
+              `<li><span>${escapeHtml(it.name)} (${escapeHtml(it.variant)}) × ${Number(it.qty)}</span><strong>${formatLKR(it.lineTotalLkr || it.unitPriceLkr * it.qty)}</strong></li>`
+          )
+          .join('')
+      : '';
+    const adminNoteHtml = order.adminNotes
+      ? `<div class="tracker-admin-note"><strong>Butter Boutique Note:</strong> ${escapeHtml(order.adminNotes)}</div>`
+      : '';
+
+    return `
+      <article class="tracker-card">
+        <div class="tracker-card-top">
+          <span class="tracker-ref-code">${escapeHtml(order.orderRef)}</span>
+          <span class="tracker-status-badge ${st.cls}">${escapeHtml(st.label)}</span>
+        </div>
+        <div class="tracker-meta">
+          <span>${escapeHtml(order.orderType)}</span>
+          <span>•</span>
+          <span>${escapeHtml(formatFirestoreDate(order.createdAt))}</span>
+        </div>
+        <ul class="tracker-items-ul">${itemsHtml}</ul>
+        ${adminNoteHtml}
+        <div class="tracker-card-footer">
+          <span>Total (${Number(order.itemCount || 0)} items)</span>
+          <strong>${formatLKR(order.subtotalLkr || 0)}</strong>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderInquiryCardHtml(inq) {
+    const st = STATUS_META[inq.status] || { label: inq.status || 'New', cls: 'st-pending' };
+    const quoteHtml = inq.quotedLkr
+      ? `<div class="tracker-quote-pill">Estimated Quote: <strong>${formatLKR(inq.quotedLkr)}</strong></div>`
+      : '';
+    const adminNoteHtml = inq.adminNotes
+      ? `<div class="tracker-admin-note"><strong>Atelier Response:</strong> ${escapeHtml(inq.adminNotes)}</div>`
+      : '';
+
+    return `
+      <article class="tracker-card">
+        <div class="tracker-card-top">
+          <span class="tracker-ref-code">${escapeHtml(inq.inquiryRef)}</span>
+          <span class="tracker-status-badge ${st.cls}">${escapeHtml(st.label)}</span>
+        </div>
+        <div class="tracker-meta">
+          <span>${escapeHtml(inq.occasion)}</span>
+          <span>•</span>
+          <span>Event: ${escapeHtml(inq.eventDate)}</span>
+        </div>
+        <p class="tracker-inq-detail"><strong>${escapeHtml(inq.flavor)}</strong> (${escapeHtml(inq.weight)})</p>
+        ${inq.cakeMessage ? `<p class="tracker-inq-sub">Message: “${escapeHtml(inq.cakeMessage)}”</p>` : ''}
+        ${quoteHtml}
+        ${adminNoteHtml}
+        <div class="tracker-card-footer">
+          <span>Submitted ${escapeHtml(formatFirestoreDate(inq.createdAt))}</span>
+          <span>Colombo Atelier</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderTrackerList() {
+    if (!trackerList) return;
+    if (activeTrackerTab === 'orders') {
+      if (liveOrders.length === 0) {
+        trackerList.innerHTML = `
+          <div class="tracker-empty">
+            <div class="cart-empty-icon">🔒</div>
+            <h3>No orders placed in this session yet</h3>
+            <p>Add cakes or drinks to your bag and place an order—its live status will appear here instantly.</p>
+          </div>
+        `;
+        return;
+      }
+      trackerList.innerHTML = liveOrders.map(renderOrderCardHtml).join('');
+    } else {
+      if (liveInquiries.length === 0) {
+        trackerList.innerHTML = `
+          <div class="tracker-empty">
+            <div class="cart-empty-icon">🎂</div>
+            <h3>No custom cake inquiries yet</h3>
+            <p>Submit a bespoke birthday or wedding cake brief to track Atelier review &amp; quotes here.</p>
+          </div>
+        `;
+        return;
+      }
+      trackerList.innerHTML = liveInquiries.map(renderInquiryCardHtml).join('');
+    }
+  }
+
+  if (openTrackerBtn) openTrackerBtn.addEventListener('click', openTrackerDrawer);
+  if (closeTrackerBtn) closeTrackerBtn.addEventListener('click', closeTrackerDrawer);
+  if (trackerBackdrop) trackerBackdrop.addEventListener('click', closeTrackerDrawer);
+  if (mobileOpenTracker) {
+    mobileOpenTracker.addEventListener('click', (e) => {
+      e.preventDefault();
+      openTrackerDrawer();
+    });
+  }
+  if (footerOpenTracker) {
+    footerOpenTracker.addEventListener('click', (e) => {
+      e.preventDefault();
+      openTrackerDrawer();
+    });
+  }
+
+  document.querySelectorAll('.tracker-tab').forEach((tab) => {
+    tab.addEventListener('click', () => setTrackerTab(tab.dataset.trackerTab));
+  });
+
+  if (trackerLookupForm) {
+    trackerLookupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ref = trackerRefInput.value.trim();
+      if (!ref) {
+        trackerLookupResult.innerHTML = '';
+        return;
+      }
+      trackerLookupResult.innerHTML = '<p class="tracker-lookup-msg">Checking secure database...</p>';
+      if (!window.ButterBoutiqueDB) {
+        trackerLookupResult.innerHTML = '<p class="tracker-lookup-err">Secure backend still initializing.</p>';
+        return;
+      }
+      const res = await window.ButterBoutiqueDB.lookupOwnRecord(ref);
+      if (!res.ok) {
+        trackerLookupResult.innerHTML = `<p class="tracker-lookup-err">${escapeHtml(res.error)}</p>`;
+        return;
+      }
+      trackerLookupResult.innerHTML =
+        res.type === 'order' ? renderOrderCardHtml(res.data) : renderInquiryCardHtml(res.data);
+    });
+  }
+
+  function startRealtimeTracking() {
+    if (!window.ButterBoutiqueDB || typeof window.ButterBoutiqueDB.subscribeMyActivity !== 'function') return;
+    window.ButterBoutiqueDB.subscribeMyActivity({
+      onOrders: (orders) => {
+        liveOrders = orders;
+        updateTrackerBadges();
+        if (trackerDrawer && trackerDrawer.classList.contains('open')) renderTrackerList();
+      },
+      onInquiries: (inquiries) => {
+        liveInquiries = inquiries;
+        updateTrackerBadges();
+        if (trackerDrawer && trackerDrawer.classList.contains('open')) renderTrackerList();
+      },
+    });
+  }
+
+  window.addEventListener('bb:auth-ready', startRealtimeTracking);
+  if (window.ButterBoutiqueDB && window.ButterBoutiqueDB.getCurrentUid && window.ButterBoutiqueDB.getCurrentUid()) {
+    startRealtimeTracking();
   }
 
   closeModalBtn.addEventListener('click', closeConfirmationModal);
@@ -1653,6 +2032,7 @@
     if (confirmationModal.classList.contains('open')) closeConfirmationModal();
     if (lightboxModal.classList.contains('open')) closeLightbox();
     if (cartDrawer.classList.contains('open')) closeCartDrawer();
+    if (trackerDrawer && trackerDrawer.classList.contains('open')) closeTrackerDrawer();
   });
 
   // =========================================================================

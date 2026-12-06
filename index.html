@@ -378,6 +378,15 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="tracker-trigger" id="open-tracker-btn" aria-label="Track my orders" aria-controls="tracker-drawer" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span class="tracker-label">My Orders</span>
+          <span class="tracker-count-badge" id="nav-orders-count" aria-live="polite" hidden>0</span>
+        </button>
+
         <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Open order cart" aria-controls="cart-drawer" aria-expanded="false">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -407,6 +416,7 @@
         <li><a href="#offers" class="mobile-nav-link">Seasonal Offers</a></li>
         <li><a href="#reviews" class="mobile-nav-link">Reviews &amp; Gallery</a></li>
         <li><a href="#visit" class="mobile-nav-link">Visit Us</a></li>
+        <li><a href="#track-orders" class="mobile-nav-link" id="mobile-open-tracker">My Orders (Live Track)</a></li>
       </ul>
       <div class="mobile-nav-footer">
         <a href="#menu" class="btn btn-gold btn-full mobile-nav-link">Explore &amp; Order Now</a>
@@ -1022,6 +1032,7 @@
           <h4>Order Channels</h4>
           <ul>
             <li><a href="#menu" id="footer-open-cart">Direct WhatsApp Bag</a></li>
+            <li><a href="#track-orders" id="footer-open-tracker">Track My Orders (Live)</a></li>
             <li><a href="https://www.ubereats.com/lk/store/butter-boutique-rosmead/9271b5d4-4d52-f74d-a6a3-315c6d4fb9c1" target="_blank" rel="noopener noreferrer">Uber Eats Sri Lanka</a></li>
             <li><a href="https://pickme.lk/food" target="_blank" rel="noopener noreferrer">PickMe Food</a></li>
             <li><a href="#custom-cakes">Wedding &amp; Event Inquiries</a></li>
@@ -1149,10 +1160,53 @@
       <pre class="modal-message-preview" id="modal-preview-text"></pre>
       <div class="modal-actions">
         <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-md" id="modal-wa-link">Open WhatsApp Now</a>
+        <button type="button" class="btn btn-gold btn-md" id="modal-track-btn" hidden>Track Live Status</button>
         <button type="button" class="btn btn-outline-gold btn-md" id="modal-copy-btn">Copy Message</button>
       </div>
     </div>
   </div>
+
+  <!-- Slide-Out Real-Time Order & Custom Inquiry Tracking Drawer -->
+  <div class="drawer-backdrop" id="tracker-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer tracker-drawer" id="tracker-drawer" role="dialog" aria-modal="true" aria-labelledby="tracker-drawer-title" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2 id="tracker-drawer-title">My Orders &amp; Live Status</h2>
+        <p class="cart-subtitle" id="tracker-summary">Real-time secured tracking</p>
+      </div>
+      <button type="button" class="icon-close-btn" id="close-tracker-btn" aria-label="Close order tracker">&times;</button>
+    </div>
+
+    <div class="cart-body tracker-body">
+      <div class="security-shield-banner">
+        <span class="shield-dot" aria-hidden="true"></span>
+        <span>End-to-end Firebase Auth isolated session • Only you &amp; Butter Boutique staff can view your orders.</span>
+      </div>
+
+      <form class="tracker-lookup-form" id="tracker-lookup-form" novalidate>
+        <input type="text" id="tracker-ref-input" class="tracker-ref-input" placeholder="Lookup Reference ID (e.g. BB-ORD-...)" maxlength="24" aria-label="Order or Inquiry Reference ID" />
+        <button type="submit" class="btn btn-gold btn-sm">Find</button>
+      </form>
+      <div class="tracker-lookup-result" id="tracker-lookup-result" aria-live="polite"></div>
+
+      <div class="tracker-tabs" role="tablist" aria-label="Tracking sections">
+        <button type="button" class="tracker-tab active" role="tab" aria-selected="true" data-tracker-tab="orders">
+          Orders <span class="tracker-tab-pill" id="tracker-orders-pill">0</span>
+        </button>
+        <button type="button" class="tracker-tab" role="tab" aria-selected="false" data-tracker-tab="inquiries">
+          Custom Cakes <span class="tracker-tab-pill" id="tracker-inquiries-pill">0</span>
+        </button>
+      </div>
+
+      <div class="tracker-list" id="tracker-list" aria-live="polite">
+        <div class="tracker-empty">
+          <div class="cart-empty-icon">🔒</div>
+          <h3>No orders placed in this session yet</h3>
+          <p>When you place an order or send a Custom Cake Inquiry, it is saved securely to our database with live status updates here.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Instagram Lightbox Modal -->
   <div class="modal-overlay" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Gallery preview" aria-hidden="true">
@@ -1169,6 +1223,7 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
+  <script type="module" src="firebase-backend.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
