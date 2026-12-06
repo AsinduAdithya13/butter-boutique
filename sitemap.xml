@@ -1,8 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://butter-boutique-lk.github.io/</loc>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/favicon-512.png</image:loc>
+      <image:title>Butter Boutique Official Logo Colombo Sri Lanka</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/tres-leches.jpg</image:loc>
+      <image:title>Butter Boutique Signature Tres Leches Cake Colombo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/burnt-cheesecake.jpg</image:loc>
+      <image:title>Butter Boutique Burnt Basque Cheesecake Colombo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/baked-biscoff-cheesecake.jpg</image:loc>
+      <image:title>Butter Boutique Baked Biscoff Cheesecake Colombo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/signature-cake-cans.jpg</image:loc>
+      <image:title>Butter Boutique Signature Cake Cans Pistachio Biscoff Nutella Tiramisu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/pistachio-white-chocolate-cake.jpg</image:loc>
+      <image:title>Butter Boutique Pistachio White Chocolate Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/menu/mini-eclair-box.jpg</image:loc>
+      <image:title>Butter Boutique Mini Eclair Box 8pcs Seasonal Collection</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://butter-boutique-lk.github.io/assets/images/christmas-drinks-poster.jpg</image:loc>
+      <image:title>Butter Boutique Sip the Christmas Magic Festive Drinks Menu</image:title>
+    </image:image>
   </url>
 </urlset>
