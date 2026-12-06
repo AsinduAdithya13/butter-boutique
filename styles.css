@@ -3088,3 +3088,218 @@ button, input, select, textarea {
   box-shadow: none;
   transform: none;
 }
+
+
+/* ==========================================================================
+   Tracker Card — Pay Now & Cancel Order Inline Controls
+   ========================================================================== */
+.tracker-inline-panel.hidden {
+  display: none !important;
+}
+
+.tracker-pay-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.tracker-pay-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.pay-unpaid { background: #FFF1F6; color: #BE185D; border: 1px solid rgba(236, 94, 147, 0.3); }
+.pay-cod { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.pay-pending { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+.pay-paid { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+
+.tracker-pay-method {
+  font-size: 0.76rem;
+  color: var(--text-muted-dark);
+  font-weight: 600;
+}
+
+.tracker-pay-ref {
+  font-size: 0.76rem;
+  color: #065F46;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  margin-bottom: 0.55rem;
+}
+
+.tracker-cancel-note {
+  font-size: 0.78rem;
+  color: #991B1B;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  margin-bottom: 0.55rem;
+}
+
+.tracker-actions-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(236, 94, 147, 0.16);
+}
+
+.tracker-act-btn {
+  flex: 1;
+  padding: 0.52rem 0.75rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  border: none;
+}
+
+.tracker-act-pay {
+  background: linear-gradient(135deg, #F36CA0, #D63F78);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(214, 63, 120, 0.24);
+}
+
+.tracker-act-pay:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(214, 63, 120, 0.34);
+}
+
+.tracker-act-cancel {
+  background: #FFF5F7;
+  color: #BE123C;
+  border: 1px solid #FECDD3;
+}
+
+.tracker-act-cancel:hover {
+  background: #FFE4E6;
+}
+
+.tracker-inline-panel {
+  margin-top: 0.7rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: #FFF8FB;
+  border: 1px solid #F2D8E3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tracker-cancel-panel {
+  background: #FFF5F6;
+  border-color: #FECDD3;
+}
+
+.tracker-panel-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.tracker-pay-quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.pay-opt-btn {
+  padding: 0.52rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid #F2D8E3;
+  background: #FFFFFF;
+  color: var(--espresso);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pay-opt-btn:hover {
+  border-color: #EC5E93;
+  color: #C93A72;
+  background: #FFF1F6;
+}
+
+.tracker-bank-box {
+  background: #FFFFFF;
+  border: 1px solid #F2D8E3;
+  border-radius: 10px;
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.bank-box-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.bank-box-info {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--text-muted-dark);
+}
+
+.bank-ref-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bank-ref-inp,
+.cancel-reason-inp {
+  flex: 1;
+  min-width: 0;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid #E5C8D5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: var(--espresso);
+  background: #FFFFFF;
+}
+
+.bank-wa-link {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #059669;
+  text-decoration: none;
+}
+
+.bank-wa-link:hover {
+  text-decoration: underline;
+}
+
+.tracker-cancel-btns {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.tracker-act-keep {
+  background: #FFFFFF;
+  color: var(--espresso);
+  border: 1px solid #E5C8D5;
+}
+
+.tracker-act-confirm-cancel {
+  background: #E11D48;
+  color: #FFFFFF;
+}
+
+.tracker-panel-msg {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #BE123C;
+}
